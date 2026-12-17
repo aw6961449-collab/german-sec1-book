@@ -1,4 +1,4 @@
-const CACHE = 'de-book-v6-video';
+const CACHE = 'de-book-v7-video';
 const ASSETS = [
     './',
     './index.html',
@@ -10,7 +10,7 @@ const ASSETS = [
     './quiz-l3.js',
     './quiz-l4.js',
     './exams-data.js',
-    './main.css?v=6',
+    './main.css?v=7',
     './manifest.webmanifest',
     './icon-192.png',
     './icon-512.png',
