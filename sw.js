@@ -1,4 +1,4 @@
-const CACHE = 'de-book-v9-letters';
+const CACHE = 'de-book-v10-letters';
 const ASSETS = [
     './',
     './index.html',
