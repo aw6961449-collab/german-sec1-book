@@ -15151,7 +15151,10 @@ Error generating stack: ` + i.message + `
   }
   function VideosPage() {
     const videos = window.germanBookVideos || [];
-    const [selected, select] = import_react.default.useState(0);
+    const [selected, select] = import_react.default.useState(() => {
+      const n = Number(new URLSearchParams(window.location.search).get("lesson"));
+      return Number.isInteger(n) && n > 0 && n <= videos.length ? n - 1 : 0;
+    });
     const media = import_react.default.useRef(null);
     const [failed, setFailed] = import_react.default.useState(false);
     const lesson = videos[selected];
@@ -15169,7 +15172,12 @@ Error generating stack: ` + i.message + `
       h("div", { className: "de-video-picker", role: "group", "aria-label": "اختار فيديو الدرس" }, videos.map((item, i) =>
         h("button", { key: i, type: "button", className: "de-btn", "aria-current": selected === i ? "page" : undefined,
           onClick: () => { setFailed(false); select(i); } }, `${(i + 1).toLocaleString("ar-EG")}. ${item.title}`))),
-      lesson && h("div", { className: "de-video-meta" }, h("h2", null, lesson.title), h("p", null, lesson.subject)),
+      lesson && h("div", { className: "de-video-meta" }, h("h2", null, lesson.title), h("p", null, lesson.subject),
+        lesson.file && h("button", { type: "button", className: "de-btn de-video-start", onClick: () => {
+          const player = media.current;
+          player?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          player?.play().catch(() => {});
+        } }, "شغّل الفيديو")),
       lesson?.file ? h("div", { className: "de-video-layout" },
         h("video", { key: lesson.file, ref: media, className: "de-video-player", src: lesson.file, poster: lesson.poster,
           controls: true, playsInline: true, preload: "metadata", dir: "ltr", "aria-label": "فيديو شرح الجرامر", onError: () => setFailed(true) }),
@@ -15241,8 +15249,8 @@ Error generating stack: ` + i.message + `
             onClick: () => goTo(pages.findIndex((entry) => entry.kind === "exammodel")) }, "\u0627\u0644\u0646\u0645\u0627\u0630\u062c")
         )
       ),
-      note === "novoice" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-voice-note", children: "\u0645\u0648\u0628\u0627\u064A\u0644\u0643 \u0645\u0634 \u0644\u0627\u0642\u064A \u0635\u0648\u062A \u0623\u0644\u0645\u0627\u0646\u064A. \u0646\u0632\u0651\u0644\u0647 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644: \u0627\u0644\u0644\u063A\u0629 \u0648\u0627\u0644\u0625\u062F\u062E\u0627\u0644\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u062A\u062D\u0648\u064A\u0644 \u0627\u0644\u0646\u0635 \u0644\u0643\u0644\u0627\u0645\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u0646\u0632\u0651\u0644 \u0623\u0644\u0645\u0627\u0646\u064A\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0642\u0641\u0644 \u0627\u0644\u0635\u0641\u062D\u0629 \u0648\u0627\u0641\u062A\u062D\u0647\u0627 \u062A\u0627\u0646\u064A. \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u0627\u0646\u064A \u0634\u063A\u0627\u0644\u0629 \u0639\u0627\u062F\u064A \u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u062A." }) : null,
-      note === "failed" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-voice-note", children: "\u0627\u0644\u0635\u0648\u062A \u0645\u0634 \u0631\u0627\u0636\u064A \u064A\u0634\u062A\u063A\u0644 \u0639\u0644\u0649 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062F\u0647. \u0627\u0642\u0641\u0644 \u0627\u0644\u0635\u0641\u062D\u0629 \u0648\u0627\u0641\u062A\u062D\u0647\u0627 \u062A\u0627\u0646\u064A\u060C \u0623\u0648 \u0627\u0641\u062A\u062D\u0647\u0627 \u0639\u0644\u0649 \u0643\u0631\u0648\u0645. \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u0627\u0646\u064A \u0634\u063A\u0627\u0644\u0629 \u0639\u0627\u062F\u064A \u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u062A." }) : null,
+      page.kind !== "videos" && note === "novoice" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-voice-note", children: "\u0645\u0648\u0628\u0627\u064A\u0644\u0643 \u0645\u0634 \u0644\u0627\u0642\u064A \u0635\u0648\u062A \u0623\u0644\u0645\u0627\u0646\u064A. \u0646\u0632\u0651\u0644\u0647 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644: \u0627\u0644\u0644\u063A\u0629 \u0648\u0627\u0644\u0625\u062F\u062E\u0627\u0644\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u062A\u062D\u0648\u064A\u0644 \u0627\u0644\u0646\u0635 \u0644\u0643\u0644\u0627\u0645\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u0646\u0632\u0651\u0644 \u0623\u0644\u0645\u0627\u0646\u064A\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0642\u0641\u0644 \u0627\u0644\u0635\u0641\u062D\u0629 \u0648\u0627\u0641\u062A\u062D\u0647\u0627 \u062A\u0627\u0646\u064A. \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u0627\u0646\u064A \u0634\u063A\u0627\u0644\u0629 \u0639\u0627\u062F\u064A \u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u062A." }) : null,
+      page.kind !== "videos" && note === "failed" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-voice-note", children: "\u0627\u0644\u0635\u0648\u062A \u0645\u0634 \u0631\u0627\u0636\u064A \u064A\u0634\u062A\u063A\u0644 \u0639\u0644\u0649 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062F\u0647. \u0627\u0642\u0641\u0644 \u0627\u0644\u0635\u0641\u062D\u0629 \u0648\u0627\u0641\u062A\u062D\u0647\u0627 \u062A\u0627\u0646\u064A\u060C \u0623\u0648 \u0627\u0641\u062A\u062D\u0647\u0627 \u0639\u0644\u0649 \u0643\u0631\u0648\u0645. \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u0627\u0646\u064A \u0634\u063A\u0627\u0644\u0629 \u0639\u0627\u062F\u064A \u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u062A." }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
         "div",
         {

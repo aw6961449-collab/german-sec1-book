@@ -645,3 +645,5 @@ body { background: var(--book-ground); }
 .de-video-info { display:grid; gap:12px; }
 .de-cover .de-video-link { background:#fff2c9; border:1px solid var(--book-red); margin-inline-start:8px; min-height:44px; }
 @media(min-width:670px) { .de-video-layout { grid-template-columns:minmax(230px,360px) minmax(0,1fr); } }
+.de-video-start { margin-block-start:10px; min-height:44px; background:var(--book-red); color:#fff; border-color:var(--book-red); }
+.de-video-start:hover:not(:disabled) { background:var(--book-black); }
