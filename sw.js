@@ -1,4 +1,4 @@
-const CACHE = 'de-book-v14-grammar';
+const CACHE = 'de-book-v15-audio';
 const ASSETS = [
     './',
     './index.html',
@@ -6,7 +6,7 @@ const ASSETS = [
     './videos-data.js?v=6',
     './explain-data.js',
     './letters-data.js?v=3',
-    './audio-data.js?v=1',
+    './audio-data.js?v=2',
     './grammar-ar-de.js?v=3',
     './quiz-l1.js',
     './quiz-l2.js',
