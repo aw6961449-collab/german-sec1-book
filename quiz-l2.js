@@ -33,7 +33,7 @@ window.germanBookQuiz = (window.germanBookQuiz || []).concat([
       { t: 'w', q: 'Welche Zahl ist „vierzehn“?', o: ['14', '40', '4', '24'], c: 0, ar: 'vier = 4 + zehn = 10، يبقى vierzehn = 14.' },
       { t: 'w', q: 'Welche Zahl ist „siebzehn“?', o: ['17', '70', '7', '27'], c: 0, ar: 'sieben + zehn = siebzehn = 17.' },
       { t: 'w', q: 'Welche Zahl ist „zwanzig“?', o: ['20', '12', '2', '22'], c: 0, ar: 'zwanzig = 20، وzwölf = 12.' },
-      { t: 'w', q: 'إزاي تقول «عندي أخ وأخت»؟', o: ['Ich habe einen Bruder und eine Schwester.', 'Ich habe ein Bruder und ein Schwester.', 'Ich habe einen Bruder und einen Schwester.', 'Ich bin einen Bruder und eine Schwester.'], c: 0, ar: 'Bruder مذكر في Akkusativ → einen، Schwester مؤنث → eine.' },
+      { t: 'w', q: 'إزاي تقول «عندي أخ وأخت»؟', o: ['Ich habe einen Bruder und eine Schwester.', 'Ich habe ein Bruder und ein Schwester.', 'Ich habe einen Bruder und einen Schwester.', 'Ich bin einen Bruder und eine Schwester.'], c: 0, ar: 'Bruder مذكر، وبعد haben بياخد einen، وSchwester مؤنث فبتاخد eine.' },
       { t: 'w', q: 'إزاي تسأل صاحبك «عندك إخوات؟»', o: ['Hast du Geschwister?', 'Haben du Geschwister?', 'Hast du Geschwister haben?', 'Hast Sie Geschwister?'], c: 0, ar: 'مع du: Hast du Geschwister?' },
       { t: 'w', q: 'إزاي تقول «هو متجوز وعنده طفلين»؟', o: ['Er ist verheiratet und hat zwei Kinder.', 'Er ist verheiratet und hast zwei Kinder.', 'Er hat verheiratet und zwei Kinder.', 'Er ist verheiratet und hat zwei Kind.'], c: 0, ar: 'hat مع er، والجمع Kinder من غير e في الآخر.' },
 
