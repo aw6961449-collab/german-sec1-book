@@ -14842,6 +14842,13 @@ Error generating stack: ` + i.message + `
       window.germanBookGrammar[lessonIndex].forEach((lessonCard, cardIndex) => {
         pages.push({ kind: "grammar", lessonIndex, cardIndex, lessonCard });
       });
+      const explain = (window.germanBookExplain || [])[lessonIndex];
+      if (explain) {
+        pages.push({ kind: "explain", lessonIndex, pointIndex: -1 });
+        explain.points.forEach((point, pointIndex) => {
+          pages.push({ kind: "explain", lessonIndex, pointIndex, point });
+        });
+      }
       const flat = [];
       lektion.vocab.forEach((group) => group.items.forEach((item) => flat.push({ label: group.label, item })));
       const parts = Math.max(1, Math.ceil(flat.length / WORDS_PER_PAGE));
@@ -15119,7 +15126,9 @@ Error generating stack: ` + i.message + `
             h(SpeakButton, { text: card.answer, speakKey: `${speakPrefix}:answer`, speak, speaking, label: "اسمع الإجابة بالألماني" })
           ),
           h("p", null, withGerman(card.why)))
-      )
+      ),
+      h("button", { type: "button", className: "de-btn de-explain-link",
+        onClick: () => goTo(pages.findIndex((entry) => entry.kind === "explain" && entry.lessonIndex === page.lessonIndex && entry.pointIndex === -1)) }, "الشرح الكامل للدرس ده")
     );
   }
   function ArabicPage({ jumpLesson, speak, speaking }) {
@@ -15147,6 +15156,79 @@ Error generating stack: ` + i.message + `
       h("h3", { className: "de-section-label" }, "راجع تدريبات الدروس"),
       h("div", { className: "de-reference-nav" }, chapters.map((chapter, i) =>
         h("button", { type: "button", key: chapter, onClick: () => jumpLesson(i) }, chapter)))
+    );
+  }
+  function ExplainPage({ page, goTo, pages, speak, speaking }) {
+    const lesson = window.germanBookExplain[page.lessonIndex];
+    const point = page.pointIndex >= 0 ? lesson.points[page.pointIndex] : null;
+    const speakPrefix = `explain:${page.lessonIndex}:${page.pointIndex}`;
+    const at = (pointIndex) => pages.findIndex((entry) => entry.kind === "explain" && entry.lessonIndex === page.lessonIndex && entry.pointIndex === pointIndex);
+    const head = h("div", { className: "de-lesson-top de-explain-top" },
+      h("span", { className: "de-chip" }, lesson.kicker),
+      h("nav", { className: "de-card-nav de-explain-nav", "aria-label": "أجزاء الشرح" },
+        h("button", { type: "button", "aria-current": page.pointIndex === -1 ? "page" : undefined, onClick: () => goTo(at(-1)) }, "البداية"),
+        lesson.points.map((item, i) => h("button", { key: i, type: "button", "aria-label": item.title,
+          "aria-current": i === page.pointIndex ? "page" : undefined, onClick: () => goTo(at(i)) }, arNums[i]))
+      )
+    );
+    if (!point) {
+      return h("div", { className: "de-lesson de-page-body" },
+        head,
+        h("h2", { className: "de-explain-title" }, `الدرس ${arNums[page.lessonIndex]}: ${lesson.title}`),
+        h("p", { className: "de-teach" }, withGerman(lesson.lead)),
+        h("h3", { className: "de-section-label" }, "الخطة", h("span", { lang: "de", dir: "ltr" }, "Der Plan")),
+        h("ol", { className: "de-explain-plan" }, lesson.plan.map((line) => h("li", { key: line }, withGerman(line)))),
+        h("p", { className: "de-note" }, withGerman(lesson.hint)),
+        h("h3", { className: "de-section-label" }, "ابدأ من الجزء الأول", h("span", null, "٣ أجزاء")),
+        h("div", { className: "de-point-list" }, lesson.points.map((item, i) =>
+          h("button", { key: i, type: "button", className: "de-btn", onClick: () => goTo(at(i)) },
+            h("span", { className: "de-point-num" }, arNums[i]), h("span", null, item.title)))),
+        h("p", { className: "de-say-hint" }, "في كل جزء هتلاقي أمثلة بأزرار صوت، وجواب مخفي، وجملة غلط مشروحة عشان متكررهاش.")
+      );
+    }
+    const mistake = point.mistake;
+    return h("div", { className: "de-lesson de-page-body" },
+      head,
+      h("h2", { className: "de-explain-title" }, withGerman(point.title)),
+      h("p", { className: "de-idea" }, withGerman(point.idea)),
+      h("h3", { className: "de-section-label" }, "يعني إيه؟", h("span", { lang: "de", dir: "ltr" }, "Was ist das?")),
+      h("p", { className: "de-teach" }, withGerman(point.what)),
+      h("h3", { className: "de-section-label" }, "ليه الألماني بيعمل كده؟", h("span", null, "عشان تفهم مش تحفظ")),
+      h("p", { className: "de-teach de-why" }, withGerman(point.why)),
+      h("h3", { className: "de-section-label" }, "القاعدة بالكلام العادي", h("span", { lang: "de", dir: "ltr" }, "Die Regel")),
+      h("ol", { className: "de-steps" }, point.rule.map((line) => h("li", { key: line }, withGerman(line)))),
+      h("h3", { className: "de-section-label" }, "أمثلة", h("span", { lang: "de", dir: "ltr" }, "Beispiele")),
+      h("p", { className: "de-say-hint" }, "دوس على زرار الصوت جنب أي جملة تسمعها بالألماني."),
+      h(ExamplePairs, { pairs: point.examples, speak, speaking, speakPrefix }),
+      h("p", { className: "de-note" }, withGerman(point.note)),
+      h("h3", { className: "de-section-label" }, "الغلطة اللي الناس بتقع فيها", h("span", null, "خد بالك")),
+      h("div", { className: "de-mistake" },
+        h("div", { className: "de-mistake-row", "data-ok": "false" },
+          h("span", { className: "de-mistake-mark", "aria-hidden": "true" }, "✗"),
+          h("div", null,
+            h("span", { className: "de-mistake-de", lang: "de", dir: "ltr" },
+              h("span", null, mistake.wrong),
+              h(SpeakButton, { text: mistake.wrong, speakKey: `${speakPrefix}:wrong`, speak, speaking, label: "اسمع الجملة الغلط" })),
+            h("p", { className: "de-mistake-ar" }, mistake.wrongAr))),
+        h("div", { className: "de-mistake-row", "data-ok": "true" },
+          h("span", { className: "de-mistake-mark", "aria-hidden": "true" }, "✓"),
+          h("div", null,
+            h("span", { className: "de-mistake-de", lang: "de", dir: "ltr" },
+              h("span", null, mistake.right),
+              h(SpeakButton, { text: mistake.right, speakKey: `${speakPrefix}:right`, speak, speaking, label: "اسمع الجملة الصح" })),
+            h("p", { className: "de-mistake-ar" }, mistake.rightAr))),
+        h("p", { className: "de-mistake-why" }, withGerman(mistake.why))),
+      h("details", { className: "de-practice" },
+        h("summary", null, h("span", { className: "de-practice-tag" }, "اتأكد إنك فهمت"), h("span", null, withGerman(point.check.q)), h("span", { className: "de-reveal" }, "الإجابة")),
+        h("div", { className: "de-answer" },
+          h("div", { className: "de-answer-row" },
+            h("strong", { lang: "de", dir: "ltr" }, point.check.answer),
+            h(SpeakButton, { text: point.check.answer, speakKey: `${speakPrefix}:check`, speak, speaking, label: "اسمع الإجابة" })),
+          h("p", null, withGerman(point.check.why)))),
+      h("div", { className: "de-explain-foot" },
+        page.pointIndex < lesson.points.length - 1
+          ? h("button", { type: "button", className: "de-btn", onClick: () => goTo(at(page.pointIndex + 1)) }, `الجزء اللي بعده: ${lesson.points[page.pointIndex + 1].title}`)
+          : h("button", { type: "button", className: "de-btn", onClick: () => goTo(pages.findIndex((entry) => entry.kind === "quiz" && entry.lessonIndex === page.lessonIndex)) }, "خلصت الشرح، جرّب أسئلة الدرس"))
     );
   }
   function VideosPage() {
@@ -15193,8 +15275,16 @@ Error generating stack: ` + i.message + `
   function App() {
     const { note, speaking, speak } = useSpeech();
     const pages = import_react.default.useMemo(buildPages, []);
-    const [index, setIndex] = import_react.default.useState(() =>
-      new URLSearchParams(window.location.search).get("videos") === "1" ? pages.findIndex((entry) => entry.kind === "videos") : 0);
+    const [index, setIndex] = import_react.default.useState(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("videos") === "1") return pages.findIndex((entry) => entry.kind === "videos");
+      const wanted = Number(params.get("explain"));
+      if (Number.isInteger(wanted) && wanted > 0 && wanted <= (window.germanBookExplain || []).length) {
+        const found = pages.findIndex((entry) => entry.kind === "explain" && entry.lessonIndex === wanted - 1 && entry.pointIndex === -1);
+        if (found >= 0) return found;
+      }
+      return 0;
+    });
     const [dir, setDir] = import_react.default.useState("next");
     const [moved, setMoved] = import_react.default.useState(false);
     const touch = import_react.default.useRef(null);
@@ -15212,6 +15302,7 @@ Error generating stack: ` + i.message + `
     const go2 = import_react.default.useCallback((delta) => goTo(index + delta), [goTo, index]);
     const jumpLesson = (n) => goTo(pages.findIndex((entry) => entry.kind === "grammar" && entry.lessonIndex === n));
     const jumpVideos = () => goTo(pages.findIndex((entry) => entry.kind === "videos"));
+    const jumpExplain = () => goTo(pages.findIndex((entry) => entry.kind === "explain" && entry.lessonIndex === 0 && entry.pointIndex === -1));
     import_react.default.useEffect(() => {
       const onKey = (event) => {
         if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
@@ -15239,11 +15330,12 @@ Error generating stack: ` + i.message + `
         h("nav", { className: "de-nav", "aria-label": "فهرس الكتاب" },
           h("button", { type: "button", "aria-current": index === 0 ? "page" : undefined, onClick: () => goTo(0) }, "الغلاف"),
           ...chapters.map((chapter, i) => h("button", { type: "button", key: chapter,
-            "aria-current": page.lessonIndex === i ? "location" : undefined, onClick: () => jumpLesson(i) }, chapter)),
+            "aria-current": page.kind !== "explain" && page.lessonIndex === i ? "location" : undefined, onClick: () => jumpLesson(i) }, chapter)),
           h("button", { type: "button", "aria-current": page.kind === "arabic" ? "page" : undefined,
             onClick: () => goTo(pages.findIndex((entry) => entry.kind === "arabic")) }, "القسم العربي"),
           h("button", { type: "button", "aria-current": page.kind === "quiz" ? "page" : undefined,
             onClick: () => goTo(pages.findIndex((entry) => entry.kind === "quiz")) }, "\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062f\u0631\u0648\u0633"),
+          h("button", { type: "button", "aria-current": page.kind === "explain" ? "page" : undefined, onClick: jumpExplain }, "الشرح الكامل"),
           h("button", { type: "button", "aria-current": page.kind === "videos" ? "page" : undefined, onClick: jumpVideos }, "فيديوهات الجرامر"),
           h("button", { type: "button", "aria-current": page.kind === "exammodel" ? "page" : undefined,
             onClick: () => goTo(pages.findIndex((entry) => entry.kind === "exammodel")) }, "\u0627\u0644\u0646\u0645\u0627\u0630\u062c")
@@ -15303,6 +15395,7 @@ Error generating stack: ` + i.message + `
                 )) })
               ] }) : null,
               page.kind === "grammar" ? h(GrammarPage, { page, pages, goTo, speak, speaking }) : null,
+              page.kind === "explain" ? h(ExplainPage, { page, pages, goTo, speak, speaking }) : null,
               page.kind === "videos" ? h(VideosPage) : null,
               page.kind === "quiz" ? h(QuizPage, { page, pages, goTo }) : null,
               page.kind === "exammodel" ? h(ExamPage, { page, pages, goTo }) : null,
