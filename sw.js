@@ -1,11 +1,12 @@
-const CACHE = 'de-book-v11-letters';
+const CACHE = 'de-book-v12-audio';
 const ASSETS = [
     './',
     './index.html',
-    './main.js?v=9',
+    './main.js?v=10',
     './videos-data.js?v=6',
     './explain-data.js',
-    './letters-data.js?v=2',
+    './letters-data.js?v=3',
+    './audio-data.js?v=1',
     './grammar-ar-de.js',
     './quiz-l1.js',
     './quiz-l2.js',

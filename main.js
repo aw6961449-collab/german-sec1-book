@@ -14729,7 +14729,11 @@ Error generating stack: ` + i.message + `
     { letter: "W", name: "\u06A4\u064A" },
     { letter: "X", name: "\u0625\u0643\u0633" },
     { letter: "Y", name: "\u0625\u0628\u0633\u064A\u0644\u0648\u0646" },
-    { letter: "Z", name: "\u062A\u0633\u0650\u062A" }
+    { letter: "Z", name: "\u062A\u0633\u0650\u062A" },
+    { letter: "\u00C4", name: "\u0625\u064A\u0647" },
+    { letter: "\u00D6", name: "\u0625\u064A\u0647 \u0645\u062F\u0648\u0651\u0631\u0629" },
+    { letter: "\u00DC", name: "\u0625\u064A \u0645\u062F\u0648\u0651\u0631\u0629" },
+    { letter: "\u00DF", name: "\u0625\u0633 \u062A\u0633\u0650\u062A" }
   ];
   var examPage = [
     "التحيات: Guten Morgen للصباح، Guten Tag أثناء اليوم، Guten Abend للمساء.",
@@ -14755,6 +14759,23 @@ Error generating stack: ` + i.message + `
     if (!synth) return null;
     const voices = synth.getVoices ? synth.getVoices() : [];
     return voices.find((voice) => String(voice.lang || "").replace("_", "-").toLowerCase().startsWith("de")) || null;
+  }
+  var currentAudio = null;
+  function normalizeSpoken(text) {
+    var value = String(text == null ? "" : text).trim();
+    value = value.replace(/\*\*/g, "");
+    value = value.replace(/\s*\((?:Pl\.|Sg\.)\)\s*$/i, "");
+    value = value.replace(/,\s*[^\s,]+$/, "");
+    value = value.replace(/\s*[\u2026.]+\s*$/, "");
+    return value.replace(/\s+/g, " ").trim();
+  }
+  function recordedFile(text) {
+    const win = getWindow();
+    const audio = win && win.germanBookAudio;
+    if (!audio || !audio.files) return null;
+    const file = audio.files[normalizeSpoken(text)];
+    if (!file) return null;
+    return (audio.base || "audio/") + file;
   }
   function useSpeech() {
     const [german, setGerman] = import_react.default.useState("checking");
@@ -14787,7 +14808,7 @@ Error generating stack: ` + i.message + `
         if (synth.removeEventListener) synth.removeEventListener("voiceschanged", check);
       };
     }, []);
-    const speak = import_react.default.useCallback((text, key) => {
+    const speakWithPhone = import_react.default.useCallback((text, key) => {
       const win = getWindow();
       const synth = win && win.speechSynthesis;
       if (!synth || !win.SpeechSynthesisUtterance) {
@@ -14833,6 +14854,44 @@ Error generating stack: ` + i.message + `
         fire();
       }
     }, []);
+    const speak = import_react.default.useCallback((text, key) => {
+      const win = getWindow();
+      const file = recordedFile(text);
+      if (file && win && win.Audio) {
+        try {
+          if (currentAudio) {
+            try {
+              currentAudio.pause();
+            } catch (error) {
+            }
+            currentAudio = null;
+          }
+          if (win.speechSynthesis && win.speechSynthesis.speaking && win.speechSynthesis.cancel) win.speechSynthesis.cancel();
+          const audio = new win.Audio(file);
+          currentAudio = audio;
+          setSpeaking(key);
+          setNote("none");
+          let recovered = false;
+          const recover = () => {
+            if (recovered) return;
+            recovered = true;
+            if (currentAudio === audio) currentAudio = null;
+            setSpeaking(null);
+            speakWithPhone(text, key);
+          };
+          audio.onended = () => {
+            if (currentAudio === audio) currentAudio = null;
+            setSpeaking(null);
+          };
+          audio.onerror = recover;
+          const played = audio.play();
+          if (played && played.catch) played.catch(recover);
+          return;
+        } catch (error) {
+        }
+      }
+      speakWithPhone(text, key);
+    }, [speakWithPhone]);
     return { german, note, speaking, speak };
   }
   var WORDS_PER_PAGE = 16;
@@ -15470,6 +15529,7 @@ Error generating stack: ` + i.message + `
                   h("span", null, "\u0664 \u062F\u0631\u0648\u0633"),
                   h("span", null, "\u0662\u0664\u0660 \u0633\u0624\u0627\u0644 \u0627\u062E\u062A\u064A\u0627\u0631"),
                   h("span", null, "\u0663 \u0646\u0645\u0627\u0630\u062C \u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A")),
+                h("p", { className: "de-cover-hint" }, "امتحان الترم على الدرسين ١ و٢ زي مواصفة الوزارة. الدرسين ٣ و٤ زيادة للمذاكرة، مش في ورقة الامتحان."),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-cover-hint", children: "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u062D\u0631\u0641 \u0623\u0648 \u0643\u0644\u0645\u0629 \u062A\u0633\u0645\u0639\u0647\u0627 \u0628\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064A\u060C \u0648\u0641\u064A \u0627\u0644\u062C\u0631\u0627\u0645\u0631 \u0648\u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0639\u0631\u0628\u064A \u0643\u0644 \u0645\u062B\u0627\u0644 \u062C\u0646\u0628\u0647 \u0632\u0631\u0627\u0631 \u0635\u0648\u062A. \u0627\u0633\u062D\u0628 \u0628\u0635\u0628\u0627\u0639\u0643 \u0623\u0648 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0633\u0647\u0645\u064A\u0646 \u062A\u0642\u0644\u0628 \u0627\u0644\u0635\u0641\u062D\u0629." }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "primary", onClick: () => go2(1), children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0643\u062A\u0627\u0628" })
               ] }) : null,
