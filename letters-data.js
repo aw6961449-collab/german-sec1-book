@@ -359,7 +359,7 @@ window.germanBookLetters = {
       items: [
         {
           sign: "الكلمة العادية",
-          ipa: "ˈ",
+          ipa: "",
           sound: "الشدة على أول مقطع",
           body: "معظم الكلمات الألمانية بتشد على أول مقطع. زي NA في Name، وMO في Mutter.",
           pos: [
