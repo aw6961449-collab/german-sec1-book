@@ -1,11 +1,11 @@
-const CACHE = 'de-book-v10-letters';
+const CACHE = 'de-book-v11-letters';
 const ASSETS = [
     './',
     './index.html',
     './main.js?v=9',
     './videos-data.js?v=6',
     './explain-data.js',
-    './letters-data.js',
+    './letters-data.js?v=2',
     './grammar-ar-de.js',
     './quiz-l1.js',
     './quiz-l2.js',
