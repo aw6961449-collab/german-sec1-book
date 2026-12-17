@@ -629,3 +629,19 @@ body { background: var(--book-ground); }
 .de-exam-note { margin: 0; padding: 8px 10px; border-radius: 9px; background: #fff0bf; font-size: .8rem; line-height: 1.55; }
 .de-cover-stats { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0 0; }
 .de-cover-stats span { font-size: .76rem; font-weight: 700; color: var(--book-black); background: #fff0bf; border-radius: 99px; padding: 2px 9px; }
+
+/* Grammar video shelf */
+.de-video-head { display:grid; gap:8px; margin-block-end:16px; }
+.de-video-head h1 { font-size:clamp(1.65rem,6vw,2.4rem); line-height:1.35; margin:0; }
+.de-video-head p,.de-video-meta p { margin:0; line-height:1.65; }
+.de-video-picker,.de-video-chapters { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+.de-video-picker button,.de-video-chapters button { min-height:44px; }
+.de-video-meta { margin-block:16px 10px; }
+.de-video-meta h2 { margin:0 0 4px; font-size:1.18rem; }
+.de-video-layout { display:grid; gap:14px; align-items:start; }
+.de-video-player { display:block; width:100%; max-width:360px; aspect-ratio:9/16; max-height:70vh; min-height:320px; object-fit:contain; margin-inline:auto; background:var(--book-black); border-radius:12px; }
+.de-video-notice { padding:12px; background:#fff0bf; border:1px solid var(--book-line); border-radius:10px; }
+.de-video-notice p { margin:0; line-height:1.6; }
+.de-video-info { display:grid; gap:12px; }
+.de-cover .de-video-link { background:#fff2c9; border:1px solid var(--book-red); margin-inline-start:8px; min-height:44px; }
+@media(min-width:670px) { .de-video-layout { grid-template-columns:minmax(230px,360px) minmax(0,1fr); } }

@@ -14865,7 +14865,7 @@ Error generating stack: ` + i.message + `
     (window.germanBookExams || []).forEach((exam, examIndex) => {
       pages.push({ kind: "exammodel", examIndex });
     });
-    pages.push({ kind: "arabic" }, { kind: "exam" });
+    pages.push({ kind: "videos" }, { kind: "arabic" }, { kind: "exam" });
     return pages;
   }
   function WordCard({ item, speakKey, speak, speaking }) {
@@ -15149,10 +15149,44 @@ Error generating stack: ` + i.message + `
         h("button", { type: "button", key: chapter, onClick: () => jumpLesson(i) }, chapter)))
     );
   }
+  function VideosPage() {
+    const videos = window.germanBookVideos || [];
+    const [selected, select] = import_react.default.useState(0);
+    const media = import_react.default.useRef(null);
+    const [failed, setFailed] = import_react.default.useState(false);
+    const lesson = videos[selected];
+    function seek(at) {
+      const v = media.current;
+      if (!v) return;
+      const jump = () => { v.currentTime = at; const result = v.play(); result?.catch(() => {}); };
+      if (v.readyState > 0) jump();
+      else { v.addEventListener("loadedmetadata", jump, { once: true }); v.load(); }
+    }
+    return h("div", { className: "de-page-body de-videos" },
+      h("header", { className: "de-video-head" },
+        h("p", { className: "de-kicker" }, "الجرامر بالعربي"), h("h1", null, "فيديوهات شرح الجرامر"),
+        h("p", null, "اختار الدرس، واسمع الشرح بالمصري والأمثلة بالنطق الألماني. آخر كل فيديو فيه تدريب تشرح فيه بطريقتك.")),
+      h("div", { className: "de-video-picker", role: "group", "aria-label": "اختار فيديو الدرس" }, videos.map((item, i) =>
+        h("button", { key: i, type: "button", className: "de-btn", "aria-current": selected === i ? "page" : undefined,
+          onClick: () => { setFailed(false); select(i); } }, `${(i + 1).toLocaleString("ar-EG")}. ${item.title}`))),
+      lesson && h("div", { className: "de-video-meta" }, h("h2", null, lesson.title), h("p", null, lesson.subject)),
+      lesson?.file ? h("div", { className: "de-video-layout" },
+        h("video", { key: lesson.file, ref: media, className: "de-video-player", src: lesson.file, poster: lesson.poster,
+          controls: true, playsInline: true, preload: "metadata", dir: "ltr", "aria-label": "فيديو شرح الجرامر", onError: () => setFailed(true) }),
+        h("div", { className: "de-video-info" },
+          h("section", null, h("p", { className: "de-kicker" }, `مدة الفيديو: ${lesson.duration}`),
+            h("div", { className: "de-video-chapters", "aria-label": "أجزاء الفيديو" }, (lesson.chapters || []).map(([text, at]) =>
+              h("button", { key: at, type: "button", className: "de-btn", onClick: () => seek(at) }, text)))),
+          h("aside", { className: "de-video-notice" }, h("p", null, "بعد الفيديو، جرّب تشرح القاعدة بصوتك من غير ما تبص على الإجابة.")),
+          failed && h("p", { role: "status" }, "الفيديو مش راضي يشتغل هنا. افتحه من الرابط.") ,
+          h("a", { href: lesson.file, className: "file-hover-underline", target: "_blank", rel: "noopener" }, "افتح الفيديو لوحده"))) :
+        h("div", { className: "de-video-notice" }, h("p", null, "فيديو الدرس ده لسه بيتجهّز.")));
+  }
   function App() {
     const { note, speaking, speak } = useSpeech();
     const pages = import_react.default.useMemo(buildPages, []);
-    const [index, setIndex] = import_react.default.useState(0);
+    const [index, setIndex] = import_react.default.useState(() =>
+      new URLSearchParams(window.location.search).get("videos") === "1" ? pages.findIndex((entry) => entry.kind === "videos") : 0);
     const [dir, setDir] = import_react.default.useState("next");
     const [moved, setMoved] = import_react.default.useState(false);
     const touch = import_react.default.useRef(null);
@@ -15169,6 +15203,7 @@ Error generating stack: ` + i.message + `
     }, [index, pages.length]);
     const go2 = import_react.default.useCallback((delta) => goTo(index + delta), [goTo, index]);
     const jumpLesson = (n) => goTo(pages.findIndex((entry) => entry.kind === "grammar" && entry.lessonIndex === n));
+    const jumpVideos = () => goTo(pages.findIndex((entry) => entry.kind === "videos"));
     import_react.default.useEffect(() => {
       const onKey = (event) => {
         if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
@@ -15201,6 +15236,7 @@ Error generating stack: ` + i.message + `
             onClick: () => goTo(pages.findIndex((entry) => entry.kind === "arabic")) }, "القسم العربي"),
           h("button", { type: "button", "aria-current": page.kind === "quiz" ? "page" : undefined,
             onClick: () => goTo(pages.findIndex((entry) => entry.kind === "quiz")) }, "\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062f\u0631\u0648\u0633"),
+          h("button", { type: "button", "aria-current": page.kind === "videos" ? "page" : undefined, onClick: jumpVideos }, "فيديوهات الجرامر"),
           h("button", { type: "button", "aria-current": page.kind === "exammodel" ? "page" : undefined,
             onClick: () => goTo(pages.findIndex((entry) => entry.kind === "exammodel")) }, "\u0627\u0644\u0646\u0645\u0627\u0630\u062c")
         )
@@ -15231,6 +15267,7 @@ Error generating stack: ` + i.message + `
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-kicker", children: "\u0623\u0648\u0644\u0649 \u062B\u0627\u0646\u0648\u064A \xB7 \u0627\u0644\u062A\u0631\u0645 \u0627\u0644\u0623\u0648\u0644" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { className: "de-cover-title", children: "\u0623\u0644\u0645\u0627\u0646\u064A" }),
                 h("p", { className: "de-cover-sub" }, "الحروف والكلمات بالنطق، وقواعد الدروس الأربعة بالعربي والألماني جنب بعض."),
+                h("button", { type: "button", className: "de-btn de-video-link", onClick: jumpVideos }, "شوف شرح الجرامر بالفيديو"),
                 h("div", { className: "de-cover-stats" },
                   h("span", null, "\u0664 \u062F\u0631\u0648\u0633"),
                   h("span", null, "\u0662\u0664\u0660 \u0633\u0624\u0627\u0644 \u0627\u062E\u062A\u064A\u0627\u0631"),
@@ -15258,6 +15295,7 @@ Error generating stack: ` + i.message + `
                 )) })
               ] }) : null,
               page.kind === "grammar" ? h(GrammarPage, { page, pages, goTo, speak, speaking }) : null,
+              page.kind === "videos" ? h(VideosPage) : null,
               page.kind === "quiz" ? h(QuizPage, { page, pages, goTo }) : null,
               page.kind === "exammodel" ? h(ExamPage, { page, pages, goTo }) : null,
               page.kind === "arabic" ? h(ArabicPage, { jumpLesson, speak, speaking }) : null,

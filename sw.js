@@ -1,15 +1,16 @@
-const CACHE = 'de-book-v4-quiz';
+const CACHE = 'de-book-v5-video';
 const ASSETS = [
     './',
     './index.html',
-    './main.js',
+    './main.js?v=5',
+    './videos-data.js',
     './grammar-ar-de.js',
     './quiz-l1.js',
     './quiz-l2.js',
     './quiz-l3.js',
     './quiz-l4.js',
     './exams-data.js',
-    './main.css',
+    './main.css?v=5',
     './manifest.webmanifest',
     './icon-192.png',
     './icon-512.png',
@@ -36,6 +37,17 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const request = event.request;
     if (request.method !== 'GET') return;
+    const url = new URL(request.url);
+    if (request.headers.has('range') || request.destination === 'video' || /\.mp4$/i.test(url.pathname)) return;
+    if (request.mode === 'navigate') {
+        event.respondWith(fetch(request, { cache: 'no-cache' }).catch(() => caches.match('./index.html')));
+        return;
+    }
+    if (url.pathname.endsWith('/videos-data.js')) {
+        event.respondWith(fetch(request, { cache: 'no-cache' }).catch(() => caches.match(request)));
+        return;
+    }
+
     event.respondWith(
         caches.match(request).then((cached) => {
             if (cached) return cached;
