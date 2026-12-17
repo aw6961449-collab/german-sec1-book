@@ -1,17 +1,18 @@
-const CACHE = 'de-book-v8-explain';
+const CACHE = 'de-book-v9-letters';
 const ASSETS = [
     './',
     './index.html',
-    './main.js?v=8',
+    './main.js?v=9',
     './videos-data.js?v=6',
     './explain-data.js',
+    './letters-data.js',
     './grammar-ar-de.js',
     './quiz-l1.js',
     './quiz-l2.js',
     './quiz-l3.js',
     './quiz-l4.js',
     './exams-data.js',
-    './main.css?v=8',
+    './main.css?v=9',
     './manifest.webmanifest',
     './icon-192.png',
     './icon-512.png',

@@ -14838,6 +14838,11 @@ Error generating stack: ` + i.message + `
   var WORDS_PER_PAGE = 16;
   function buildPages() {
     const pages = [{ kind: "cover" }, { kind: "alphabet" }];
+    const letterGroups = (window.germanBookLetters || { groups: [] }).groups || [];
+    pages.push({ kind: "letters", groupIndex: -1 });
+    letterGroups.forEach((group, groupIndex) => {
+      pages.push({ kind: "letters", groupIndex, group });
+    });
     lektionen.forEach((lektion, lessonIndex) => {
       window.germanBookGrammar[lessonIndex].forEach((lessonCard, cardIndex) => {
         pages.push({ kind: "grammar", lessonIndex, cardIndex, lessonCard });
@@ -15272,12 +15277,102 @@ Error generating stack: ` + i.message + `
           h("a", { href: lesson.file, className: "file-hover-underline", target: "_blank", rel: "noopener" }, "افتح الفيديو لوحده"))) :
         h("div", { className: "de-video-notice" }, h("p", null, "فيديو الدرس ده لسه بيتجهّز.")));
   }
+  function LetterItem({ item, tone, speak, speaking, prefix }) {
+    return h("div", { className: "de-ls-card", "data-tone": String(tone % 6) },
+      h("div", { className: "de-ls-head" },
+        h("span", { className: "de-ls-sign", lang: "de", dir: "ltr" }, item.sign),
+        item.ipa ? h("span", { className: "de-ls-ipa", lang: "de", dir: "ltr" }, item.ipa) : null,
+        h("span", { className: "de-ls-sound" }, item.sound)),
+      h("p", { className: "de-ls-body" }, withGerman(item.body)),
+      h("ul", { className: "de-ls-pos" }, item.pos.map((entry, i) => h("li", {
+        key: i, className: "de-ls-row", "data-none": entry.none ? "true" : undefined
+      },
+        h("span", { className: "de-ls-where" }, entry.label),
+        entry.none
+          ? h("span", { className: "de-ls-none" }, entry.none)
+          : h("span", { className: "de-ls-hit" },
+            h("span", { className: "de-ls-word", lang: "de", dir: "ltr" }, entry.word),
+            h(SpeakButton, { text: entry.word, speakKey: prefix + ":" + entry.word, speak, speaking, label: "\u0627\u0633\u0645\u0639 \u0627\u0644\u0643\u0644\u0645\u0629 \u0628\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064A" }),
+            h("span", { className: "de-ls-ar" }, entry.ar),
+            entry.say ? h("span", { className: "de-ls-say" }, entry.say) : null)))),
+      item.note ? h("p", { className: "de-ls-note" }, withGerman(item.note)) : null,
+      item.trap ? h("p", { className: "de-ls-trap" },
+        h("span", { className: "de-ls-trap-tag" }, "\u062e\u062f \u0628\u0627\u0644\u0643"),
+        h("span", null, withGerman(item.trap))) : null
+    );
+  }
+  function LettersPage({ page, pages, goTo, speak, speaking }) {
+    const data = window.germanBookLetters;
+    const groups = data.groups || [];
+    const group = page.groupIndex >= 0 ? groups[page.groupIndex] : null;
+    const at = (groupIndex) => pages.findIndex((entry) => entry.kind === "letters" && entry.groupIndex === groupIndex);
+    const head = h("div", { className: "de-lesson-top de-explain-top" },
+      h("span", { className: "de-chip" }, data.kicker || "\u0627\u0644\u062d\u0631\u0648\u0641 \u0648\u0627\u0644\u0646\u0637\u0642"),
+      h("nav", { className: "de-ls-nav", "aria-label": "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u062d\u0631\u0648\u0641" },
+        h("button", { type: "button", "aria-current": page.groupIndex === -1 ? "page" : undefined, onClick: () => goTo(at(-1)) }, "\u0627\u0644\u0628\u062f\u0627\u064a\u0629"),
+        groups.map((item, i) => h("button", { key: item.id, type: "button", "aria-label": item.title,
+          "aria-current": i === page.groupIndex ? "page" : undefined, onClick: () => goTo(at(i)) },
+          h("span", { lang: "de", dir: "ltr" }, item.kicker))))
+    );
+    if (!group) {
+      return h("div", { className: "de-lesson de-page-body de-letters" },
+        head,
+        h("h2", { className: "de-explain-title" }, data.title),
+        h("p", { className: "de-idea" }, withGerman(data.lead)),
+        h("h3", { className: "de-section-label" }, "\u0625\u0632\u0627\u064a \u062a\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0642\u0633\u0645"),
+        h("ol", { className: "de-steps" }, data.how.map((line) => h("li", { key: line }, withGerman(line)))),
+        h("p", { className: "de-note" }, withGerman(data.note)),
+        h("h3", { className: "de-section-label" }, "\u0627\u0628\u062f\u0623 \u0645\u0646 \u0647\u0646\u0627", h("span", null, groups.length + " \u0642\u0633\u0645")),
+        h("div", { className: "de-point-list" }, groups.map((item, i) =>
+          h("button", { key: item.id, type: "button", className: "de-btn", onClick: () => goTo(at(i)) },
+            h("span", { className: "de-ls-mini", lang: "de", dir: "ltr" }, item.kicker),
+            h("span", null, item.title))))
+      );
+    }
+    const practice = group.practice;
+    const next = groups[page.groupIndex + 1];
+    return h("div", { className: "de-lesson de-page-body de-letters" },
+      head,
+      h("h2", { className: "de-explain-title" }, group.title),
+      h("p", { className: "de-idea" }, withGerman(group.lead)),
+      practice ? h("div", { className: "de-ls-practice" }, practice.map((entry) => h("details", { key: entry.word, className: "de-practice" },
+        h("summary", null,
+          h("span", { className: "de-ls-word", lang: "de", dir: "ltr" }, entry.word),
+          h("span", { className: "de-ls-ar" }, entry.ar),
+          h("span", { className: "de-reveal" }, "\u0627\u0644\u0625\u062c\u0627\u0628\u0629")),
+        h("div", { className: "de-answer" },
+          h("div", { className: "de-answer-row" },
+            h("strong", { lang: "de", dir: "rtl" }, entry.say),
+            h(SpeakButton, { text: entry.word, speakKey: "letters:practice:" + entry.word, speak, speaking, label: "\u0627\u0633\u0645\u0639 \u0627\u0644\u0643\u0644\u0645\u0629" })),
+          h("p", null, withGerman(entry.why)))))) : null,
+      (group.items || []).map((item, i) => h(LetterItem, { key: item.sign + i, item, tone: i, speak, speaking, prefix: "letters:" + group.id })),
+      group.note ? h("p", { className: "de-note" }, withGerman(group.note)) : null,
+      group.pairs ? h("div", null,
+        h("h3", { className: "de-section-label" }, group.pairsTitle || "\u0623\u0645\u062b\u0644\u0629"),
+        h("ul", { className: "de-pairs" }, group.pairs.map((pair) => h("li", { key: pair[0] },
+          h("span", { lang: "ar", dir: "rtl" }, pair[1]),
+          h("span", { lang: "de", dir: "ltr" },
+            h("span", { className: "de-pair-text" }, pair[0]),
+            h(SpeakButton, { text: pair[0], speakKey: "letters:pair:" + pair[0], speak, speaking, label: "\u0627\u0633\u0645\u0639 \u0627\u0644\u0643\u0644\u0645\u0629" })))))) : null,
+      h("div", { className: "de-explain-foot" },
+        next
+          ? h("button", { type: "button", className: "de-btn", onClick: () => goTo(at(page.groupIndex + 1)) },
+            "\u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647: " + next.title)
+          : h("button", { type: "button", className: "de-btn", onClick: () => goTo(0) }, "\u062e\u0644\u0635\u062a \u0627\u0644\u062d\u0631\u0648\u0641 \u2014 \u0627\u0631\u062c\u0639 \u0644\u0644\u063a\u0644\u0627\u0641"))
+    );
+  }
   function App() {
     const { note, speaking, speak } = useSpeech();
     const pages = import_react.default.useMemo(buildPages, []);
     const [index, setIndex] = import_react.default.useState(() => {
       const params = new URLSearchParams(window.location.search);
       if (params.get("videos") === "1") return pages.findIndex((entry) => entry.kind === "videos");
+      if (params.get("letters") !== null) {
+        const wantedGroup = Number(params.get("letters"));
+        const total = (window.germanBookLetters || { groups: [] }).groups.length;
+        const groupIndex = Number.isInteger(wantedGroup) && wantedGroup >= 1 && wantedGroup <= total ? wantedGroup - 1 : -1;
+        return pages.findIndex((entry) => entry.kind === "letters" && entry.groupIndex === groupIndex);
+      }
       const wanted = Number(params.get("explain"));
       if (Number.isInteger(wanted) && wanted > 0 && wanted <= (window.germanBookExplain || []).length) {
         const found = pages.findIndex((entry) => entry.kind === "explain" && entry.lessonIndex === wanted - 1 && entry.pointIndex === -1);
@@ -15303,6 +15398,7 @@ Error generating stack: ` + i.message + `
     const jumpLesson = (n) => goTo(pages.findIndex((entry) => entry.kind === "grammar" && entry.lessonIndex === n));
     const jumpVideos = () => goTo(pages.findIndex((entry) => entry.kind === "videos"));
     const jumpExplain = () => goTo(pages.findIndex((entry) => entry.kind === "explain" && entry.lessonIndex === 0 && entry.pointIndex === -1));
+    const jumpLetters = () => goTo(pages.findIndex((entry) => entry.kind === "letters" && entry.groupIndex === -1));
     import_react.default.useEffect(() => {
       const onKey = (event) => {
         if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
@@ -15331,6 +15427,7 @@ Error generating stack: ` + i.message + `
           h("button", { type: "button", "aria-current": index === 0 ? "page" : undefined, onClick: () => goTo(0) }, "الغلاف"),
           ...chapters.map((chapter, i) => h("button", { type: "button", key: chapter,
             "aria-current": page.kind !== "explain" && page.lessonIndex === i ? "location" : undefined, onClick: () => jumpLesson(i) }, chapter)),
+          h("button", { type: "button", "aria-current": page.kind === "letters" ? "page" : undefined, onClick: jumpLetters }, "\u0627\u0644\u062d\u0631\u0648\u0641 \u0648\u0627\u0644\u0646\u0637\u0642"),
           h("button", { type: "button", "aria-current": page.kind === "arabic" ? "page" : undefined,
             onClick: () => goTo(pages.findIndex((entry) => entry.kind === "arabic")) }, "القسم العربي"),
           h("button", { type: "button", "aria-current": page.kind === "quiz" ? "page" : undefined,
@@ -15367,6 +15464,7 @@ Error generating stack: ` + i.message + `
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-kicker", children: "\u0623\u0648\u0644\u0649 \u062B\u0627\u0646\u0648\u064A \xB7 \u0627\u0644\u062A\u0631\u0645 \u0627\u0644\u0623\u0648\u0644" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { className: "de-cover-title", children: "\u0623\u0644\u0645\u0627\u0646\u064A" }),
                 h("p", { className: "de-cover-sub" }, "الحروف والكلمات بالنطق، وقواعد الدروس الأربعة بالعربي والألماني جنب بعض."),
+                h("button", { type: "button", className: "de-btn de-video-link", onClick: jumpLetters }, "\u0627\u0644\u062d\u0631\u0648\u0641 \u0627\u0644\u0645\u0631\u0643\u0628\u0629 \u0648\u0646\u0637\u0642\u0647\u0627"),
                 h("button", { type: "button", className: "de-btn de-video-link", onClick: jumpVideos }, "شوف شرح الجرامر بالفيديو"),
                 h("div", { className: "de-cover-stats" },
                   h("span", null, "\u0664 \u062F\u0631\u0648\u0633"),
@@ -15392,10 +15490,13 @@ Error generating stack: ` + i.message + `
                     ]
                   },
                   item.letter
-                )) })
+                )) }),
+                h("p", { className: "de-page-hint" }, "\u0628\u0639\u062f \u0627\u0644\u0623\u0628\u062c\u062f\u064a\u0629 \u0641\u064a\u0647 \u0642\u0633\u0645 \u0643\u0627\u0645\u0644 \u0644\u0644\u062d\u0631\u0648\u0641 \u0627\u0644\u0645\u0631\u0643\u0628\u0629 \u0648\u0627\u0644\u0646\u0642\u0637 \u0648\u0646\u0637\u0642\u0647\u0627 \u062c\u0648\u0647 \u0627\u0644\u0643\u0644\u0645\u0627\u062a."),
+                h("button", { type: "button", className: "de-btn de-letters-link", onClick: jumpLetters }, "\u0627\u0641\u062a\u062d \u0642\u0633\u0645 \u0627\u0644\u062d\u0631\u0648\u0641 \u0648\u0627\u0644\u0646\u0637\u0642")
               ] }) : null,
               page.kind === "grammar" ? h(GrammarPage, { page, pages, goTo, speak, speaking }) : null,
               page.kind === "explain" ? h(ExplainPage, { page, pages, goTo, speak, speaking }) : null,
+              page.kind === "letters" ? h(LettersPage, { page, pages, goTo, speak, speaking }) : null,
               page.kind === "videos" ? h(VideosPage) : null,
               page.kind === "quiz" ? h(QuizPage, { page, pages, goTo }) : null,
               page.kind === "exammodel" ? h(ExamPage, { page, pages, goTo }) : null,
