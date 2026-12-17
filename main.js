@@ -14731,43 +14731,17 @@ Error generating stack: ` + i.message + `
     { letter: "Y", name: "\u0625\u0628\u0633\u064A\u0644\u0648\u0646" },
     { letter: "Z", name: "\u062A\u0633\u0650\u062A" }
   ];
-  var examEssentials = {
-    "lektion-1": [
-      "\u0627\u0644\u062A\u062D\u064A\u0627\u062A \u0628\u0627\u0644\u0648\u0642\u062A: Guten Morgen \u0642\u0628\u0644 \u0627\u0644\u0633\u0627\u0639\u0629 11\u060C \u0648Guten Tag \u0628\u0639\u062F \u0643\u062F\u0647\u060C \u0648Guten Abend \u0645\u0646 6 \u0627\u0644\u0645\u063A\u0631\u0628.",
-      "\u0627\u0644\u0627\u0633\u0645: \u062A\u0633\u0623\u0644 \u0628\u0640 Wie hei\xDFen Sie\u060C \u0648\u0627\u0644\u0631\u062F Ich hei\xDFe \u0623\u0648 Mein Name ist \u0648\u0628\u0639\u062F\u0647 \u0627\u0633\u0645\u0643.",
-      "\u0627\u0644\u0628\u0644\u062F: Ich komme aus \u2026 \u0648\u062D\u0631\u0641 \u0627\u0644\u062C\u0631 aus \u0645\u0628\u064A\u062A\u063A\u064A\u0631\u0634.",
-      "\u062A\u0635\u0631\u064A\u0641 sein \u0628\u064A\u062A\u062D\u0641\u0638 \u0644\u0648\u062D\u062F\u0647: ich bin\u060C du bist\u060C Sie sind\u060C \u0648\u0643\u0644 \u0648\u0627\u062D\u062F \u0644\u064A\u0647 \u0634\u0643\u0644."
-    ],
-    "lektion-2": [
-      "\u0627\u0644\u0645\u0644\u0643\u064A\u0629: mein \u0645\u0639 Vater\u060C \u0648 meine \u0645\u0639 Mutter\u060C \u0648 meine \u0645\u0639 Eltern\u060C \u0648\u0643\u0644\u0647\u0645 \u0628\u064A\u064A\u062C\u0648\u0627 \u0642\u0628\u0644 \u0627\u0644\u0627\u0633\u0645.",
-      "\u0645\u0639 er \u0648 sie \u0627\u0644\u0641\u0639\u0644 \u0628\u064A\u0627\u062E\u062F t \u0641\u064A \u0627\u0644\u0622\u062E\u0631\u060C \u0645\u0634 n\u060C \u0648\u062F\u0647 \u0623\u0634\u0647\u0631 \u063A\u0644\u0637\u0629.",
-      "\u0627\u0644\u0633\u0624\u0627\u0644 \u0639\u0646 \u0627\u0644\u0639\u0645\u0631: Wie alt sind Sie\u060C \u0648\u0627\u0644\u0631\u062F \u0628\u062A\u0628\u062F\u0623 \u0628\u0640 Ich bin \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0644\u0633\u0646.",
-      "\u0627\u0644\u062D\u0627\u0644\u0629 \u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639\u064A\u0629: ledig \u0648 verheiratet \u0648 geschieden \u0648 verwitwet\u060C \u0648\u062F\u064A \u0628\u062A\u062A\u0633\u0623\u0644 \u0643\u062A\u064A\u0631."
-    ],
-    "lektion-3": [
-      "\u0627\u0644\u0646\u0643\u0631\u0629 ein \u0648 eine\u060C \u0648\u0646\u0641\u064A\u0647\u0627 kein \u0648 keine\u060C \u0648\u0641\u064A \u0627\u0644\u062C\u0645\u0639 \u0645\u0641\u064A\u0634 \u0623\u062F\u0627\u0629 \u062E\u0627\u0644\u0635.",
-      "\u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u0644\u064A \u062C\u0648\u0627\u0628\u0647 \u0622\u0647 \u0623\u0648 \u0644\u0623 \u0628\u064A\u0628\u062F\u0623 \u0628\u0627\u0644\u0641\u0639\u0644\u060C \u0632\u064A Haben Sie Salz\u061F",
-      "\u0627\u0644\u0633\u0639\u0631: Was kostet das\u061F",
-      "\u0628\u062D\u0628: Ich esse gern \u0644\u0644\u0623\u0643\u0644 \u0648 Ich trinke gern \u0644\u0644\u0634\u0631\u0628\u060C \u0648\u0628\u0639\u062F\u0647\u0645 \u0627\u0633\u0645 \u0627\u0644\u062D\u0627\u062C\u0629."
-    ],
-    "lektion-4": [
-      "\u0623\u062F\u0627\u0629 \u0627\u0644\u062A\u0639\u0631\u064A\u0641 der \u0644\u0644\u0645\u0630\u0643\u0631 \u0648 das \u0644\u0644\u0645\u062D\u0627\u064A\u062F \u0648 die \u0644\u0644\u0645\u0624\u0646\u062B\u060C \u0648\u0627\u0644\u062C\u0645\u0639 \u0643\u0644\u0647 \u0628\u064A\u0627\u062E\u062F die.",
-      "\u0646\u0641\u064A \u0627\u0644\u0635\u0641\u0629 \u0628\u0640 nicht\u060C \u0648\u0646\u0641\u064A \u0627\u0644\u0627\u0633\u0645 \u0628\u0640 kein\u060C \u0648\u062F\u0647 \u0627\u0644\u0641\u0631\u0642 \u0627\u0644\u0644\u064A \u0628\u064A\u062A\u0633\u0623\u0644.",
-      "gefallen \u0645\u0642\u0644\u0648\u0628: \u0627\u0644\u062D\u0627\u062C\u0629 \u0647\u064A \u0627\u0644\u0641\u0627\u0639\u0644 \u0648\u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0628\u0639\u062F\u0647\u0627 \u0641\u064A \u0646\u0641\u0633 \u0627\u0644\u062C\u0645\u0644\u0629\u060C \u0648\u062F\u0647 \u0627\u0644\u0644\u064A \u0628\u064A\u062A\u0633\u0623\u0644.",
-      "\u0627\u0644\u0633\u0624\u0627\u0644 \u0639\u0646 \u0627\u0644\u0645\u0643\u0627\u0646 \u0628\u0640 Ist hier ein Bad \u0623\u0648 Wo ist \u2026\u061F"
-    ]
-  };
   var examPage = [
-    "\u0627\u0644\u062A\u062D\u064A\u0627\u062A \u0628\u0627\u0644\u0648\u0642\u062A: Guten Morgen \u0642\u0628\u0644 11\u060C \u0648Guten Tag \u0628\u0639\u062F\u0647\u060C \u0648Guten Abend \u0645\u0646 6 \u0627\u0644\u0645\u063A\u0631\u0628.",
-    "\u0627\u0644\u0627\u0633\u0645: \u062A\u0633\u0623\u0644 \u0628\u0640 Wie hei\xDFen Sie\u060C \u0648\u0627\u0644\u0631\u062F Ich hei\xDFe \u0623\u0648 Mein Name ist \u0648\u0628\u0639\u062F\u0647 \u0627\u0633\u0645\u0643.",
-    "\u062A\u0635\u0631\u064A\u0641 sein \u0628\u064A\u062A\u062D\u0641\u0638 \u0644\u0648\u062D\u062F\u0647: ich bin\u060C du bist\u060C Sie sind\u060C \u0648\u0643\u0644 \u0648\u0627\u062D\u062F \u0644\u064A\u0647 \u0634\u0643\u0644.",
-    "\u0627\u0644\u0645\u0644\u0643\u064A\u0629: mein \u0645\u0639 Vater\u060C \u0648 meine \u0645\u0639 Mutter\u060C \u0648 meine \u0645\u0639 Eltern\u060C \u0648\u0643\u0644\u0647\u0645 \u0642\u0628\u0644 \u0627\u0644\u0627\u0633\u0645.",
-    "\u0645\u0639 er \u0648 sie \u0627\u0644\u0641\u0639\u0644 \u0628\u064A\u0627\u062E\u062F t \u0641\u064A \u0627\u0644\u0622\u062E\u0631\u060C \u0645\u0634 n\u060C \u0648\u062F\u0647 \u0623\u0634\u0647\u0631 \u063A\u0644\u0637\u0629.",
-    "\u0627\u0644\u0646\u0643\u0631\u0629 ein \u0648 eine\u060C \u0648\u0646\u0641\u064A\u0647\u0627 kein \u0648 keine\u060C \u0648\u0641\u064A \u0627\u0644\u062C\u0645\u0639 \u0645\u0641\u064A\u0634 \u0623\u062F\u0627\u0629 \u062E\u0627\u0644\u0635.",
-    "\u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u0644\u064A \u062C\u0648\u0627\u0628\u0647 \u0622\u0647 \u0623\u0648 \u0644\u0623 \u0628\u064A\u0628\u062F\u0623 \u0628\u0627\u0644\u0641\u0639\u0644\u060C \u0632\u064A Haben Sie Salz\u061F",
-    "der \u0644\u0644\u0645\u0630\u0643\u0631 \u0648 das \u0644\u0644\u0645\u062D\u0627\u064A\u062F \u0648 die \u0644\u0644\u0645\u0624\u0646\u062B\u060C \u0648\u0627\u0644\u062C\u0645\u0639 \u0643\u0644\u0647 \u0628\u064A\u0627\u062E\u062F die.",
-    "gefallen \u0645\u0642\u0644\u0648\u0628: \u0627\u0644\u062D\u0627\u062C\u0629 \u0647\u064A \u0627\u0644\u0641\u0627\u0639\u0644\u060C \u0632\u064A Die Wohnung gef\xE4llt mir\u060C \u0648\u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0628\u0639\u062F\u0647\u0627.",
-    "\u0627\u0644\u0633\u0639\u0631: Was kostet das\u061F \u0648\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0645\u0646 13 \u0644\u0640 19 \u0628\u062A\u0628\u0642\u0649 \u0627\u0644\u0631\u0642\u0645 \u0648\u0628\u0639\u062F\u0647 zehn."
+    "التحيات: Guten Morgen للصباح، Guten Tag أثناء اليوم، Guten Abend للمساء.",
+    "الاسم: Wie heißen Sie? والرد Ich heiße وبعدها اسمك.",
+    "في الجملة العادية الفعل المتصرّف في الخانة التانية. وفي سؤال آه أو لأ الفعل بييجي الأول.",
+    "احفظ sein مع الضمير: ich bin، du bist، er/sie ist، Sie sind.",
+    "في الملكية بعد Das ist: mein Bruder وmeine Mutter. وفي الجمع: Das sind meine Eltern.",
+    "بعد haben: المذكر ein يبقى einen، والمذكر kein يبقى keinen.",
+    "مع الصفة: nicht klein. مع الاسم النكرة: kein Bad. في الجمع: keine Tomaten.",
+    "احفظ الاسم بأداته: der Tisch، die Küche، das Bad. الجمع في الصورة الأساسية بياخد die.",
+    "في gefallen، الفعل بيتصرّف مع الحاجة اللي عجباك: Die Wohnung gefällt mir. Die Zimmer gefallen mir.",
+    "السعر: Was kostet das?"
   ];
 
   // src/App.tsx
@@ -14865,7 +14839,9 @@ Error generating stack: ` + i.message + `
   function buildPages() {
     const pages = [{ kind: "cover" }, { kind: "alphabet" }];
     lektionen.forEach((lektion, lessonIndex) => {
-      pages.push({ kind: "grammar", lessonIndex });
+      window.germanBookGrammar[lessonIndex].forEach((lessonCard, cardIndex) => {
+        pages.push({ kind: "grammar", lessonIndex, cardIndex, lessonCard });
+      });
       const flat = [];
       lektion.vocab.forEach((group) => group.items.forEach((item) => flat.push({ label: group.label, item })));
       const parts = Math.max(1, Math.ceil(flat.length / WORDS_PER_PAGE));
@@ -14885,7 +14861,7 @@ Error generating stack: ` + i.message + `
         pages.push({ kind: "words", lessonIndex, part, parts, groups });
       }
     });
-    pages.push({ kind: "exam" });
+    pages.push({ kind: "arabic" }, { kind: "exam" });
     return pages;
   }
   function WordCard({ item, speakKey, speak, speaking }) {
@@ -14908,6 +14884,69 @@ Error generating stack: ` + i.message + `
       }
     );
   }
+  const h = import_react.default.createElement;
+  const chapters = ["التعارف", "العيلة", "الأكل", "السكن"];
+  const arNums = ["١", "٢", "٣", "٤"];
+  function highlighted(example) {
+    return example.split("**").map((part, i) => i % 2 ? h("mark", { key: i }, part) : part);
+  }
+  function ExamplePairs({ pairs }) {
+    return h("ul", { className: "de-pairs" }, pairs.map(([de, ar]) => h("li", { key: de },
+      h("span", { lang: "ar", dir: "rtl" }, ar),
+      h("span", { lang: "de", dir: "ltr" }, highlighted(de))
+    )));
+  }
+  function withGerman(text) {
+    return text.split(/([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9 .?!,()/_„“»«-]*[A-Za-zÀ-ÖØ-öø-ÿ0-9?!)_]|[A-Za-zÀ-ÖØ-öø-ÿ])/u)
+      .map((part, i) => i % 2 ? h("bdi", { key: i, lang: "de", dir: "ltr" }, part) : part);
+  }
+  function GrammarPage({ page, goTo, pages }) {
+    const card = page.lessonCard;
+    return h("div", { className: "de-lesson de-page-body" },
+      h("div", { className: "de-lesson-top" },
+        h("span", { className: "de-chip" }, `الدرس ${arNums[page.lessonIndex]} · ${chapters[page.lessonIndex]}`),
+        h("nav", { className: "de-card-nav", "aria-label": "قواعد الدرس" }, window.germanBookGrammar[page.lessonIndex].map((rule, i) =>
+          h("button", { key: rule.deTitle, type: "button", "aria-label": rule.arTitle,
+            "aria-current": i === page.cardIndex ? "page" : undefined,
+            onClick: () => goTo(pages.findIndex((entry) => entry.lessonCard === rule)) }, arNums[i])
+        ))
+      ),
+      h("div", { className: "de-rule-pair" },
+        h("section", { lang: "ar", dir: "rtl" },
+          h("p", { className: "de-language" }, "الشرح بالعربي"),
+          h("h2", null, withGerman(card.arTitle)), h("p", null, withGerman(card.ar))),
+        h("section", { lang: "de", dir: "ltr" },
+          h("p", { className: "de-language" }, "Regel auf Deutsch"),
+          h("h2", null, card.deTitle), h("p", null, card.de))
+      ),
+      h("h3", { className: "de-section-label" }, "أمثلة", h("span", { lang: "de", dir: "ltr" }, "Beispiele")),
+      h(ExamplePairs, { pairs: card.pairs }),
+      h("details", { className: "de-practice" },
+        h("summary", null, h("span", { className: "de-practice-tag" }, "جرّب بنفسك"), h("span", null, withGerman(card.prompt)), h("span", { className: "de-reveal" }, "الإجابة")),
+        h("div", { className: "de-answer" }, h("strong", { lang: "de", dir: "ltr" }, card.answer), h("p", null, withGerman(card.why)))
+      )
+    );
+  }
+  function ArabicPage({ jumpLesson }) {
+    const { terms, phrases } = window.germanBookArabic;
+    return h("div", { className: "de-page-body de-reference" },
+      h("p", { className: "de-chip" }, "مراجعة سريعة"),
+      h("h2", { className: "de-page-title" }, "القسم العربي"),
+      h("p", { className: "de-page-hint" }, "معاني كلمات الجرامر، وجمل تقدر تراجعها من العربي للألماني."),
+      h("h3", { className: "de-section-label" }, "مصطلحات الجرامر"),
+      h("dl", { className: "de-terms" }, terms.map(([ar, de, explanation]) =>
+        h("div", { key: de }, h("dt", null, ar, h("bdi", { lang: "de", dir: "ltr" }, de)), h("dd", null, withGerman(explanation))))),
+      h("h3", { className: "de-section-label" }, "جرّب تترجم، وبعدين اكشف الإجابة"),
+      h("div", { className: "de-phrase-list" }, phrases.map(([ar, de]) =>
+        h("details", { key: de, className: "de-practice" },
+          h("summary", null, h("span", null, ar), h("span", { className: "de-reveal" }, "الترجمة")),
+          h("div", { className: "de-answer" }, h("strong", { lang: "de", dir: "ltr" }, de))
+        ))),
+      h("h3", { className: "de-section-label" }, "راجع تدريبات الدروس"),
+      h("div", { className: "de-reference-nav" }, chapters.map((chapter, i) =>
+        h("button", { type: "button", key: chapter, onClick: () => jumpLesson(i) }, chapter)))
+    );
+  }
   function App() {
     const { note, speaking, speak } = useSpeech();
     const pages = import_react.default.useMemo(buildPages, []);
@@ -14915,22 +14954,27 @@ Error generating stack: ` + i.message + `
     const [dir, setDir] = import_react.default.useState("next");
     const [moved, setMoved] = import_react.default.useState(false);
     const touch = import_react.default.useRef(null);
-    const go2 = import_react.default.useCallback((delta) => {
-      setIndex((current) => {
-        const next = Math.min(pages.length - 1, Math.max(0, current + delta));
-        if (next !== current) {
-          setDir(delta > 0 ? "next" : "prev");
-          setMoved(true);
-        }
-        return next;
-      });
-    }, [pages.length]);
+    const goTo = import_react.default.useCallback((next) => {
+      if (next === index || next < 0 || next >= pages.length) return;
+      setDir(next > index ? "next" : "prev");
+      setMoved(true);
+      setIndex(next);
+      const top = document.querySelector(".de-book")?.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight) {
+        const nav = document.querySelector(".de-mast");
+        nav?.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    }, [index, pages.length]);
+    const go2 = import_react.default.useCallback((delta) => goTo(index + delta), [goTo, index]);
+    const jumpLesson = (n) => goTo(pages.findIndex((entry) => entry.kind === "grammar" && entry.lessonIndex === n));
     import_react.default.useEffect(() => {
       const onKey = (event) => {
-        if (event.key === "ArrowLeft" || event.key === "PageDown" || event.key === " ") {
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+          event.target instanceof Element && event.target.closest("button, summary, a, input, textarea, select, [contenteditable]")) return;
+        if (event.key === "ArrowLeft") {
           event.preventDefault();
           go2(1);
-        } else if (event.key === "ArrowRight" || event.key === "PageUp") {
+        } else if (event.key === "ArrowRight") {
           event.preventDefault();
           go2(-1);
         }
@@ -14941,6 +14985,20 @@ Error generating stack: ` + i.message + `
     const page = pages[index];
     const lektion = page.kind === "grammar" || page.kind === "words" ? lektionen[page.lessonIndex] : null;
     return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FileCard, { lang: "ar", dir: "rtl", children: [
+      h("header", { className: "de-mast" },
+        h("div", { className: "de-mast-top" },
+          h("span", { className: "de-flag", "aria-hidden": true }),
+          h("span", null, h("strong", null, "ألماني"), h("small", null, "أولى ثانوي · الترم الأول")),
+          h("span", { lang: "de", dir: "ltr", className: "de-mast-de" }, "DEUTSCH")
+        ),
+        h("nav", { className: "de-nav", "aria-label": "فهرس الكتاب" },
+          h("button", { type: "button", "aria-current": index === 0 ? "page" : undefined, onClick: () => goTo(0) }, "الغلاف"),
+          ...chapters.map((chapter, i) => h("button", { type: "button", key: chapter,
+            "aria-current": page.lessonIndex === i ? "location" : undefined, onClick: () => jumpLesson(i) }, chapter)),
+          h("button", { type: "button", "aria-current": page.kind === "arabic" ? "page" : undefined,
+            onClick: () => goTo(pages.findIndex((entry) => entry.kind === "arabic")) }, "القسم العربي")
+        )
+      ),
       note === "novoice" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-voice-note", children: "\u0645\u0648\u0628\u0627\u064A\u0644\u0643 \u0645\u0634 \u0644\u0627\u0642\u064A \u0635\u0648\u062A \u0623\u0644\u0645\u0627\u0646\u064A. \u0646\u0632\u0651\u0644\u0647 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644: \u0627\u0644\u0644\u063A\u0629 \u0648\u0627\u0644\u0625\u062F\u062E\u0627\u0644\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u062A\u062D\u0648\u064A\u0644 \u0627\u0644\u0646\u0635 \u0644\u0643\u0644\u0627\u0645\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u0646\u0632\u0651\u0644 \u0623\u0644\u0645\u0627\u0646\u064A\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0642\u0641\u0644 \u0627\u0644\u0635\u0641\u062D\u0629 \u0648\u0627\u0641\u062A\u062D\u0647\u0627 \u062A\u0627\u0646\u064A. \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u0627\u0646\u064A \u0634\u063A\u0627\u0644\u0629 \u0639\u0627\u062F\u064A \u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u062A." }) : null,
       note === "failed" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-voice-note", children: "\u0627\u0644\u0635\u0648\u062A \u0645\u0634 \u0631\u0627\u0636\u064A \u064A\u0634\u062A\u063A\u0644 \u0639\u0644\u0649 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062F\u0647. \u0627\u0642\u0641\u0644 \u0627\u0644\u0635\u0641\u062D\u0629 \u0648\u0627\u0641\u062A\u062D\u0647\u0627 \u062A\u0627\u0646\u064A\u060C \u0623\u0648 \u0627\u0641\u062A\u062D\u0647\u0627 \u0639\u0644\u0649 \u0643\u0631\u0648\u0645. \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u0627\u0646\u064A \u0634\u063A\u0627\u0644\u0629 \u0639\u0627\u062F\u064A \u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u062A." }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
@@ -14961,11 +15019,11 @@ Error generating stack: ` + i.message + `
             if (Math.abs(dx2) > 45 && Math.abs(dx2) > Math.abs(dy) * 1.4) go2(dx2 < 0 ? 1 : -1);
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "de-page", "data-dir": moved ? dir : "none", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "de-page", "data-kind": page.kind, "data-dir": moved ? dir : "none", children: [
               page.kind === "cover" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "de-cover", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-kicker", children: "\u0623\u0648\u0644\u0649 \u062B\u0627\u0646\u0648\u064A \xB7 \u0627\u0644\u062A\u0631\u0645 \u0627\u0644\u0623\u0648\u0644" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { className: "de-cover-title", children: "\u0623\u0644\u0645\u0627\u0646\u064A" }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-cover-sub", children: "\u0627\u0644\u0623\u0628\u062C\u062F\u064A\u0629\u060C \u0648\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0644\u064A\u0643\u0634\u0646\u0627\u062A \u0627\u0644\u0623\u0631\u0628\u0639\u0629\u060C \u0648\u0627\u0644\u0644\u064A \u0644\u0627\u0632\u0645 \u062A\u0639\u0631\u0641\u0647 \u0644\u0644\u0627\u0645\u062A\u062D\u0627\u0646." }),
+                h("p", { className: "de-cover-sub" }, "الحروف والكلمات بالنطق، وقواعد الدروس الأربعة بالعربي والألماني جنب بعض."),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-cover-hint", children: "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u062D\u0631\u0641 \u0623\u0648 \u0643\u0644\u0645\u0629 \u062A\u0633\u0645\u0639\u0647\u0627 \u0628\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064A. \u0627\u0633\u062D\u0628 \u0628\u0635\u0628\u0627\u0639\u0643 \u0623\u0648 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0633\u0647\u0645\u064A\u0646 \u062A\u0642\u0644\u0628 \u0627\u0644\u0635\u0641\u062D\u0629." }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "primary", onClick: () => go2(1), children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0643\u062A\u0627\u0628" })
               ] }) : null,
@@ -14988,19 +15046,8 @@ Error generating stack: ` + i.message + `
                   item.letter
                 )) })
               ] }) : null,
-              page.kind === "grammar" && lektion ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "de-page-body", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-kicker", children: `Lektion ${lektion.num}` }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-page-title", dir: "ltr", children: lektion.title }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-page-hint", children: lektion.arTitle }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-label", children: "\u0634\u0631\u062D \u0628\u0633\u064A\u0637" }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-grammar", children: lektion.grammar }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { className: "de-example", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "de-example-de", children: lektion.example.de }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "de-example-ar", children: lektion.example.ar })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-label", children: "\u0644\u0627\u0632\u0645 \u062A\u0639\u0631\u0641\u0647 \u0644\u0644\u0627\u0645\u062A\u062D\u0627\u0646" }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { className: "de-exam", children: (examEssentials[lektion.slug] || []).map((line) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: line }, line)) })
-              ] }) : null,
+              page.kind === "grammar" ? h(GrammarPage, { page, pages, goTo }) : null,
+              page.kind === "arabic" ? h(ArabicPage, { jumpLesson }) : null,
               page.kind === "words" && lektion ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "de-page-body", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-kicker", children: `Lektion ${lektion.num} \xB7 \u0643\u0644\u0645\u0627\u062A ${page.part + 1} \u0645\u0646 ${page.parts}` }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-page-hint", children: "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0643\u0644\u0645\u0629 \u062A\u0633\u0645\u0639\u0647\u0627 \u0648\u062A\u0634\u0648\u0641 \u0645\u0639\u0646\u0627\u0647\u0627 \u0628\u0627\u0644\u0639\u0631\u0628\u064A." }),
@@ -15032,7 +15079,7 @@ Error generating stack: ` + i.message + `
           ]
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Closing, { children: "\u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0648\u0627\u0644\u0642\u0648\u0627\u0639\u062F \u0645\u0646 \u0643\u062A\u0627\u0628 \u0627\u0644\u0648\u0632\u0627\u0631\u0629 \u0644\u0644\u062A\u0631\u0645 \u0627\u0644\u0623\u0648\u0644. \u0627\u0644\u0645\u0639\u0627\u0646\u064A \u0648\u0627\u0644\u0646\u0637\u0642 \u0628\u0627\u0644\u0639\u0631\u0628\u064A \u0645\u0646 \u0639\u0646\u062F\u064A\u060C \u0648\u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0623\u062E\u064A\u0631\u0629 \u0643\u0627\u0646\u062A 17 \u062F\u064A\u0633\u0645\u0628\u0631 2026\u060C \u0648\u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0645\u062A\u0634\u0627\u0644\u0629 \u0645\u0646 \u0642\u0648\u0627\u064A\u0645 \u0627\u0644\u0643\u0644\u0645\u0627\u062A." })
+      h(Closing, null, "مراجعة للترم الأول. الشرح والأمثلة والتدريبات هنا للمذاكرة.")
     ] });
   }
 

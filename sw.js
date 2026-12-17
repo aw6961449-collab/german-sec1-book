@@ -1,8 +1,9 @@
-const CACHE = 'de-book-v1';
+const CACHE = 'de-book-v2-bilingual';
 const ASSETS = [
     './',
     './index.html',
     './main.js',
+    './grammar-ar-de.js',
     './main.css',
     './manifest.webmanifest',
     './icon-192.png',
@@ -22,7 +23,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys()
-            .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+            .then((keys) => Promise.all(keys.filter((key) => key.startsWith('de-book-') && key !== CACHE).map((key) => caches.delete(key))))
             .then(() => self.clients.claim())
     );
 });
