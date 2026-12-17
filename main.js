@@ -14890,18 +14890,45 @@ Error generating stack: ` + i.message + `
   function highlighted(example) {
     return example.split("**").map((part, i) => i % 2 ? h("mark", { key: i }, part) : part);
   }
-  function ExamplePairs({ pairs }) {
+  function plainGerman(text) {
+    return String(text).replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
+  }
+  function SpeakButton({ text, speakKey, speak, speaking, label }) {
+    const phrase = plainGerman(text);
+    return h("button", {
+      type: "button",
+      className: "de-say",
+      "data-speaking": speaking === speakKey ? "true" : undefined,
+      "aria-label": `${label || "\u0627\u0633\u0645\u0639 \u0628\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064A"}: ${phrase}`,
+      title: phrase,
+      onClick: (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        speak(phrase, speakKey);
+      }
+    },
+      h("svg", { viewBox: "0 0 24 24", width: "17", height: "17", "aria-hidden": "true", focusable: "false" },
+        h("path", { d: "M4 9.4h3.3L12 5.2v13.6l-4.7-4.2H4z", fill: "currentColor" }),
+        h("path", { d: "M15.6 8.8a4.4 4.4 0 0 1 0 6.4M18.2 6.2a8 8 0 0 1 0 11.6", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round" })
+      )
+    );
+  }
+  function ExamplePairs({ pairs, speak, speaking, speakPrefix }) {
     return h("ul", { className: "de-pairs" }, pairs.map(([de, ar]) => h("li", { key: de },
       h("span", { lang: "ar", dir: "rtl" }, ar),
-      h("span", { lang: "de", dir: "ltr" }, highlighted(de))
+      h("span", { lang: "de", dir: "ltr" },
+        h("span", { className: "de-pair-text" }, highlighted(de)),
+        h(SpeakButton, { text: de, speakKey: `${speakPrefix}:${de}`, speak, speaking, label: "\u0627\u0633\u0645\u0639 \u0627\u0644\u0645\u062B\u0627\u0644 \u0628\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064A" })
+      )
     )));
   }
   function withGerman(text) {
     return text.split(/([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9 .?!,()/_„“»«-]*[A-Za-zÀ-ÖØ-öø-ÿ0-9?!)_]|[A-Za-zÀ-ÖØ-öø-ÿ])/u)
       .map((part, i) => i % 2 ? h("bdi", { key: i, lang: "de", dir: "ltr" }, part) : part);
   }
-  function GrammarPage({ page, goTo, pages }) {
+  function GrammarPage({ page, goTo, pages, speak, speaking }) {
     const card = page.lessonCard;
+    const speakPrefix = `grammar:${page.lessonIndex}:${page.cardIndex}`;
     return h("div", { className: "de-lesson de-page-body" },
       h("div", { className: "de-lesson-top" },
         h("span", { className: "de-chip" }, `الدرس ${arNums[page.lessonIndex]} · ${chapters[page.lessonIndex]}`),
@@ -14920,14 +14947,20 @@ Error generating stack: ` + i.message + `
           h("h2", null, card.deTitle), h("p", null, card.de))
       ),
       h("h3", { className: "de-section-label" }, "أمثلة", h("span", { lang: "de", dir: "ltr" }, "Beispiele")),
-      h(ExamplePairs, { pairs: card.pairs }),
+      h("p", { className: "de-say-hint" }, "دوس على زرار الصوت جنب أي جملة تسمعها بالألماني."),
+      h(ExamplePairs, { pairs: card.pairs, speak, speaking, speakPrefix }),
       h("details", { className: "de-practice" },
         h("summary", null, h("span", { className: "de-practice-tag" }, "جرّب بنفسك"), h("span", null, withGerman(card.prompt)), h("span", { className: "de-reveal" }, "الإجابة")),
-        h("div", { className: "de-answer" }, h("strong", { lang: "de", dir: "ltr" }, card.answer), h("p", null, withGerman(card.why)))
+        h("div", { className: "de-answer" },
+          h("div", { className: "de-answer-row" },
+            h("strong", { lang: "de", dir: "ltr" }, card.answer),
+            h(SpeakButton, { text: card.answer, speakKey: `${speakPrefix}:answer`, speak, speaking, label: "اسمع الإجابة بالألماني" })
+          ),
+          h("p", null, withGerman(card.why)))
       )
     );
   }
-  function ArabicPage({ jumpLesson }) {
+  function ArabicPage({ jumpLesson, speak, speaking }) {
     const { terms, phrases } = window.germanBookArabic;
     return h("div", { className: "de-page-body de-reference" },
       h("p", { className: "de-chip" }, "مراجعة سريعة"),
@@ -14935,12 +14968,19 @@ Error generating stack: ` + i.message + `
       h("p", { className: "de-page-hint" }, "معاني كلمات الجرامر، وجمل تقدر تراجعها من العربي للألماني."),
       h("h3", { className: "de-section-label" }, "مصطلحات الجرامر"),
       h("dl", { className: "de-terms" }, terms.map(([ar, de, explanation]) =>
-        h("div", { key: de }, h("dt", null, ar, h("bdi", { lang: "de", dir: "ltr" }, de)), h("dd", null, withGerman(explanation))))),
+        h("div", { key: de },
+          h("dt", null,
+            h("span", { className: "de-term-head" }, ar, h("bdi", { lang: "de", dir: "ltr" }, de)),
+            h(SpeakButton, { text: de, speakKey: `term:${de}`, speak, speaking, label: "اسمع المصطلح بالألماني" })),
+          h("dd", null, withGerman(explanation))))),
       h("h3", { className: "de-section-label" }, "جرّب تترجم، وبعدين اكشف الإجابة"),
       h("div", { className: "de-phrase-list" }, phrases.map(([ar, de]) =>
         h("details", { key: de, className: "de-practice" },
           h("summary", null, h("span", null, ar), h("span", { className: "de-reveal" }, "الترجمة")),
-          h("div", { className: "de-answer" }, h("strong", { lang: "de", dir: "ltr" }, de))
+          h("div", { className: "de-answer" },
+            h("div", { className: "de-answer-row" },
+              h("strong", { lang: "de", dir: "ltr" }, de),
+              h(SpeakButton, { text: de, speakKey: `phrase:${de}`, speak, speaking, label: "اسمع الترجمة بالألماني" })))
         ))),
       h("h3", { className: "de-section-label" }, "راجع تدريبات الدروس"),
       h("div", { className: "de-reference-nav" }, chapters.map((chapter, i) =>
@@ -15024,7 +15064,7 @@ Error generating stack: ` + i.message + `
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-kicker", children: "\u0623\u0648\u0644\u0649 \u062B\u0627\u0646\u0648\u064A \xB7 \u0627\u0644\u062A\u0631\u0645 \u0627\u0644\u0623\u0648\u0644" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { className: "de-cover-title", children: "\u0623\u0644\u0645\u0627\u0646\u064A" }),
                 h("p", { className: "de-cover-sub" }, "الحروف والكلمات بالنطق، وقواعد الدروس الأربعة بالعربي والألماني جنب بعض."),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-cover-hint", children: "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u062D\u0631\u0641 \u0623\u0648 \u0643\u0644\u0645\u0629 \u062A\u0633\u0645\u0639\u0647\u0627 \u0628\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064A. \u0627\u0633\u062D\u0628 \u0628\u0635\u0628\u0627\u0639\u0643 \u0623\u0648 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0633\u0647\u0645\u064A\u0646 \u062A\u0642\u0644\u0628 \u0627\u0644\u0635\u0641\u062D\u0629." }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-cover-hint", children: "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u062D\u0631\u0641 \u0623\u0648 \u0643\u0644\u0645\u0629 \u062A\u0633\u0645\u0639\u0647\u0627 \u0628\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064A\u060C \u0648\u0641\u064A \u0627\u0644\u062C\u0631\u0627\u0645\u0631 \u0648\u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0639\u0631\u0628\u064A \u0643\u0644 \u0645\u062B\u0627\u0644 \u062C\u0646\u0628\u0647 \u0632\u0631\u0627\u0631 \u0635\u0648\u062A. \u0627\u0633\u062D\u0628 \u0628\u0635\u0628\u0627\u0639\u0643 \u0623\u0648 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0633\u0647\u0645\u064A\u0646 \u062A\u0642\u0644\u0628 \u0627\u0644\u0635\u0641\u062D\u0629." }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "primary", onClick: () => go2(1), children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0643\u062A\u0627\u0628" })
               ] }) : null,
               page.kind === "alphabet" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "de-page-body", children: [
@@ -15046,8 +15086,8 @@ Error generating stack: ` + i.message + `
                   item.letter
                 )) })
               ] }) : null,
-              page.kind === "grammar" ? h(GrammarPage, { page, pages, goTo }) : null,
-              page.kind === "arabic" ? h(ArabicPage, { jumpLesson }) : null,
+              page.kind === "grammar" ? h(GrammarPage, { page, pages, goTo, speak, speaking }) : null,
+              page.kind === "arabic" ? h(ArabicPage, { jumpLesson, speak, speaking }) : null,
               page.kind === "words" && lektion ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "de-page-body", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-kicker", children: `Lektion ${lektion.num} \xB7 \u0643\u0644\u0645\u0627\u062A ${page.part + 1} \u0645\u0646 ${page.parts}` }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-page-hint", children: "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0643\u0644\u0645\u0629 \u062A\u0633\u0645\u0639\u0647\u0627 \u0648\u062A\u0634\u0648\u0641 \u0645\u0639\u0646\u0627\u0647\u0627 \u0628\u0627\u0644\u0639\u0631\u0628\u064A." }),

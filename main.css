@@ -477,8 +477,8 @@ body { background: var(--book-ground); }
 .de-section-label span { color: var(--book-red); font-weight: 650; font-size: .87rem; }
 .de-pairs { margin: 0; padding: 0; list-style: none; border: 1px solid var(--book-line); border-radius: 10px; overflow: hidden; }
 .de-pairs li + li { border-block-start: 1px solid var(--book-line); }
-.de-pairs span { min-width: 0; padding: 8px clamp(8px, 2.25vw, 20px); font-size: clamp(.9rem, 2vw, 1.05rem); line-height: 1.55; overflow-wrap: anywhere; }
-.de-pairs span[lang=de] { border-inline-end: 1px solid var(--book-line); font-weight: 600; }
+.de-pairs > li > span { min-width: 0; padding: 8px clamp(8px, 2.25vw, 20px); font-size: clamp(.9rem, 2vw, 1.05rem); line-height: 1.55; overflow-wrap: anywhere; }
+.de-pairs > li > span[lang=de] { border-inline-end: 1px solid var(--book-line); font-weight: 600; }
 .de-pairs mark { color: inherit; background: #ffe393; border-radius: 3px; padding-inline: 2px; font-weight: 750; }
 .de-practice { border: 1px solid var(--book-line); border-radius: 10px; }
 .de-lesson > .de-practice { margin-block-start: 14px; }
@@ -517,3 +517,41 @@ body { background: var(--book-ground); }
   .de-reference-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .de-cover .file-button { align-self: center; }
+
+/* Tap-to-hear buttons on German example sentences */
+.de-pairs > li > span[lang=de] { display: flex; align-items: flex-start; gap: 8px; }
+.de-pair-text { flex: 1 1 auto; min-width: 0; }
+.de-say {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--book-line);
+  background: var(--book-paper);
+  color: var(--book-red);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.de-say svg { display: block; }
+.de-say:hover { background: #fff0bf; border-color: var(--book-red); }
+.de-say:focus-visible { outline: 2px solid var(--book-red); outline-offset: 2px; }
+.de-say[data-speaking=true] { background: var(--book-red); border-color: var(--book-red); color: #fff; }
+.de-say[data-speaking=true] svg { animation: de-say-pulse .9s ease-in-out infinite; }
+@keyframes de-say-pulse { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .de-say[data-speaking=true] svg { animation: none; } }
+.de-say-hint { margin: 0 0 7px; font-size: .82rem; line-height: 1.5; color: #6b5a44; }
+.de-answer-row { display: flex; align-items: center; gap: 8px; }
+.de-answer-row strong { flex: 1 1 auto; min-width: 0; }
+.de-term-head { display: flex; flex-wrap: wrap; gap: 2px 10px; min-width: 0; }
+@media (max-width: 380px) {
+  .de-say { width: 32px; height: 32px; }
+  .de-say svg { width: 15px; height: 15px; }
+}
+@media (max-width: 359px) {
+  .de-pairs > li > span[lang=de] { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .de-say { width: 30px; height: 30px; }
+}

@@ -1,4 +1,4 @@
-const CACHE = 'de-book-v2-bilingual';
+const CACHE = 'de-book-v3-example-audio';
 const ASSETS = [
     './',
     './index.html',
