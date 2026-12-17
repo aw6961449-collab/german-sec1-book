@@ -5,7 +5,7 @@ window.germanBookGrammar = [
       "arTitle": "الفعل مكانه فين؟",
       "deTitle": "Das Verb steht an Position 2",
       "ar": "الجملة الألمانية زي صف فيه خانات. الفعل بيقف في الخانة التانية، مش الأولى. يعني: كلمة واحدة في الأول، وبعدها الفعل، وبعدها الباقي. مثال: Ich komme aus Ägypten. أول خانة فيها Ich، وتاني خانة فيها komme.",
-      "de": "Das Verb steht an Position 2: Ich **komme** aus Ägypten.",
+      "de": "Das Verb steht an Position 2: Ich komme aus Ägypten.",
       "pairs": [
         [
           "Ich **komme** aus Ägypten.",
@@ -24,7 +24,7 @@ window.germanBookGrammar = [
       "arTitle": "سؤال بيبدأ بكلمة استفهام",
       "deTitle": "Fragewort zuerst, dann das Verb",
       "ar": "لو بتسأل عن معلومة، ابدأ بكلمة السؤال، وبعدها الفعل على طول. Wo معناها «فين»، Woher معناها «منين»، Wie معناها «إزاي»، وفي سؤال الاسم معناها «إيه». مثال: Woher kommst du؟ Woher الأول، وkommst بعدها.",
-      "de": "Fragewort zuerst, dann das Verb: Woher **kommst** du?",
+      "de": "Fragewort zuerst, dann das Verb: Woher kommst du?",
       "pairs": [
         [
           "Woher **kommst** du?",
@@ -43,7 +43,7 @@ window.germanBookGrammar = [
       "arTitle": "sein: فعل «يكون»",
       "deTitle": "Das Verb sein",
       "ar": "sein معناها «يكون»، وبتيجي في جمل كتير: أنا اسمي، أنا من، أنا عندي كام سنة. تصريفها مش على القاعدة، فاحفظها زي ما هي: ich bin، du bist، er/sie ist، wir sind، ihr seid، sie/Sie sind. واكتب Sie بحرف كبير لما تكون بتكلم حد باحترام.",
-      "de": "sein: ich **bin**, du **bist**, er/sie **ist**, wir **sind**.",
+      "de": "sein: ich bin, du bist, er/sie ist, wir sind.",
       "pairs": [
         [
           "Ich **bin** 16 Jahre alt.",
@@ -87,7 +87,7 @@ window.germanBookGrammar = [
       "arTitle": "نهاية الفعل مع الضمير",
       "deTitle": "Verb + Pronomen",
       "ar": "الفعل المنتظم بيغيّر آخره حسب الضمير اللي قبله. شيل en من آخر الفعل، وبعدها: مع ich زوّد e، مع du زوّد st، مع er أو sie زوّد t، مع wir ارجّع en. مثال wohnen: ich wohne، du wohnst، er wohnt، wir wohnen. وhaben مش على القاعدة: ich habe، du hast، er hat.",
-      "de": "wohnen: ich **wohne**, du **wohnst**, er **wohnt**, wir **wohnen**.",
+      "de": "wohnen: ich wohne, du wohnst, er wohnt, wir wohnen.",
       "pairs": [
         [
           "Er **wohnt** in Kairo.",
@@ -106,7 +106,7 @@ window.germanBookGrammar = [
       "arTitle": "منين ولا ساكن فين؟",
       "deTitle": "aus oder in?",
       "ar": "aus معناها «من»، وبتقول بيها البلد اللي إنت جاي منها. in معناها «في»، وبتقول بيها المكان اللي إنت ساكن فيه. مثال: Ich komme aus Ägypten (أنا من مصر). Ich wohne in Kairo (أنا ساكن في القاهرة).",
-      "de": "**aus** Ägypten, **in** Kairo.",
+      "de": "aus Ägypten, in Kairo.",
       "pairs": [
         [
           "Sie kommt **aus** Ägypten.",
