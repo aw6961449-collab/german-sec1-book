@@ -14860,6 +14860,10 @@ Error generating stack: ` + i.message + `
         });
         pages.push({ kind: "words", lessonIndex, part, parts, groups });
       }
+      pages.push({ kind: "quiz", lessonIndex });
+    });
+    (window.germanBookExams || []).forEach((exam, examIndex) => {
+      pages.push({ kind: "exammodel", examIndex });
     });
     pages.push({ kind: "arabic" }, { kind: "exam" });
     return pages;
@@ -14925,6 +14929,164 @@ Error generating stack: ` + i.message + `
   function withGerman(text) {
     return text.split(/([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9 .?!,()/_„“»«-]*[A-Za-zÀ-ÖØ-öø-ÿ0-9?!)_]|[A-Za-zÀ-ÖØ-öø-ÿ])/u)
       .map((part, i) => i % 2 ? h("bdi", { key: i, lang: "de", dir: "ltr" }, part) : part);
+  }
+  var quizStore = { answers: {}, round: {}, examAnswers: {}, examWrites: {}, examModel: {} };
+  var QUIZ_PER_PAGE = 10;
+  var LETTERS = ["A", "B", "C", "D"];
+  function OptionButton({ label, text, state, disabled, onClick }) {
+    return h("button", {
+      type: "button", className: "de-opt", "data-state": state, disabled: disabled, onClick: onClick
+    }, h("span", { className: "de-opt-key", dir: "ltr" }, label), h("span", { className: "de-opt-text", dir: "auto" }, text));
+  }
+  function McqItem({ item, number, id, store, onChange }) {
+    const chosen = store[id];
+    const answered = chosen !== undefined;
+    return h("div", { className: "de-q", "data-answered": answered ? "true" : "false" },
+      h("p", { className: "de-q-text" }, h("span", { className: "de-q-num", dir: "ltr" }, number), h("span", { className: "de-q-body", dir: "auto" }, item.q)),
+      h("div", { className: "de-q-options" }, item.o.map((opt, i) => {
+        let state = "idle";
+        if (answered) state = i === item.c ? "correct" : (i === chosen ? "wrong" : "dim");
+        return h(OptionButton, {
+          key: i, label: LETTERS[i], text: opt, state: state, disabled: answered,
+          onClick: () => { if (!answered) onChange(i); }
+        });
+      })),
+      answered ? h("p", { className: "de-q-why" },
+        h("span", { className: "de-q-verdict", "data-ok": chosen === item.c ? "true" : "false" }, chosen === item.c ? "\u0635\u062D" : "\u063A\u0644\u0637"),
+        h("span", { className: "de-q-why-text", dir: "auto" }, item.ar)) : null
+    );
+  }
+  function QuizPage({ page, pages, goTo }) {
+    const lesson = window.germanBookQuiz[page.lessonIndex];
+    const [, setTick] = import_react.default.useState(0);
+    const bump = () => setTick((t) => t + 1);
+    const round = quizStore.round[page.lessonIndex] || 0;
+    const totalRounds = Math.max(1, Math.ceil(lesson.items.length / QUIZ_PER_PAGE));
+    const start = round * QUIZ_PER_PAGE;
+    const slice = lesson.items.slice(start, start + QUIZ_PER_PAGE);
+    let answered = 0;
+    let correct = 0;
+    lesson.items.forEach((item, i) => {
+      const a = quizStore.answers[page.lessonIndex + ":" + i];
+      if (a !== undefined) { answered += 1; if (a === item.c) correct += 1; }
+    });
+    const setRound = (r) => { quizStore.round[page.lessonIndex] = r; bump(); };
+    return h("div", { className: "de-page-body de-quiz" },
+      h("p", { className: "de-kicker" }, `Lektion ${lesson.num} \u00B7 \u0627\u062e\u062a\u0628\u0631 \u0646\u0641\u0633\u0643`),
+      h("h2", { className: "de-page-title" }, lesson.arTitle),
+      h("p", { className: "de-page-hint" }, "\u0666\u0660 \u0633\u0624\u0627\u0644 \u0639\u0644\u0649 \u0627\u0644\u062f\u0631\u0633: \u0643\u0644\u0645\u0627\u062a \u0648\u0642\u0648\u0627\u0639\u062f. \u0627\u062e\u062a\u0627\u0631 \u0625\u062c\u0627\u0628\u0629 \u0648\u0627\u062d\u062f\u0629\u060c \u0648\u0627\u0644\u0635\u062d \u0628\u064a\u0628\u0642\u0649 \u0623\u062e\u0636\u0631 \u0648\u0627\u0644\u063a\u0644\u0637 \u0623\u062d\u0645\u0631."),
+      h("div", { className: "de-score" },
+        h("div", { className: "de-score-row" },
+          h("span", { className: "de-score-num", dir: "ltr" }, `${correct} / ${lesson.items.length}`),
+          h("span", { className: "de-score-label" }, `\u062c\u0627\u0648\u0628\u062a ${answered} \u00B7 \u0635\u062d ${correct}`)),
+        h("div", { className: "de-progress" }, h("span", { style: { width: `${Math.round((answered / lesson.items.length) * 100)}%` } }))),
+      h("div", { className: "de-quiz-list" }, slice.map((item, k) => {
+        const i = start + k;
+        const id = page.lessonIndex + ":" + i;
+        return h(McqItem, {
+          key: id, item: item, number: `${i + 1}.`, id: id, store: quizStore.answers,
+          onChange: (choice) => { quizStore.answers[id] = choice; bump(); }
+        });
+      })),
+      h("div", { className: "de-quiz-nav" },
+        h("button", { type: "button", className: "de-btn", disabled: round === 0, onClick: () => setRound(Math.max(0, round - 1)) }, "\u0627\u0644\u0640\u0661\u0660 \u0627\u0644\u0644\u064a \u0641\u0627\u062a\u0648\u0627"),
+        h("span", { className: "de-quiz-count", dir: "ltr" }, `${round + 1} / ${totalRounds}`),
+        h("button", { type: "button", className: "de-btn", disabled: round >= totalRounds - 1, onClick: () => setRound(Math.min(totalRounds - 1, round + 1)) }, "\u0627\u0644\u0640\u0661\u0660 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647\u0645"),
+        h("button", { type: "button", className: "de-btn de-reset", onClick: () => {
+          lesson.items.forEach((it, i) => { delete quizStore.answers[page.lessonIndex + ":" + i]; });
+          quizStore.round[page.lessonIndex] = 0;
+          bump();
+        } }, "\u0627\u0628\u062f\u0623 \u0645\u0646 \u0627\u0644\u0623\u0648\u0644")),
+      h("div", { className: "de-quiz-nav de-lesson-jump" },
+        h("span", { className: "de-quiz-count" }, "\u062f\u0631\u0648\u0633 \u062a\u0627\u0646\u064a\u0629:"),
+        arNums.map((n, i) => h("button", { type: "button", key: n, className: "de-btn", "aria-current": i === page.lessonIndex ? "page" : undefined,
+          onClick: () => goTo(pages.findIndex((entry) => entry.kind === "quiz" && entry.lessonIndex === i)) }, n)))
+    );
+  }
+  function WritingTask({ sec, id }) {
+    const [, setTick] = import_react.default.useState(0);
+    const bump = () => setTick((t) => t + 1);
+    const value = quizStore.examWrites[id] || "";
+    const words = value.trim() ? value.trim().split(/\s+/).length : 0;
+    const shown = quizStore.examModel[id] === true;
+    return h("div", { className: "de-writing" },
+      sec.topic ? h("p", { className: "de-topic" }, h("strong", null, sec.topic)) : null,
+      sec.points ? h("ul", { className: "de-points", dir: "auto" }, sec.points.map((p) => h("li", { key: p }, p))) : null,
+      h("textarea", {
+        className: "de-write", dir: "ltr", rows: 4, spellCheck: false, placeholder: "\u0627\u0643\u062a\u0628 \u0647\u0646\u0627\u2026",
+        value: value,
+        onChange: (event) => { quizStore.examWrites[id] = event.target.value; bump(); }
+      }),
+      h("div", { className: "de-write-bar" },
+        h("span", { className: "de-wordcount", dir: "ltr" }, `${words} \u0643\u0644\u0645\u0629`),
+        h("button", { type: "button", className: "de-btn", onClick: () => { quizStore.examModel[id] = !shown; bump(); } },
+          shown ? "\u0627\u062e\u0641\u064a \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629" : "\u0634\u0648\u0641 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629")),
+      shown ? h("div", { className: "de-model" },
+        h("p", { className: "de-model-label" }, "\u0625\u062c\u0627\u0628\u0629 \u0646\u0645\u0648\u0630\u062c\u064a\u0629"),
+        h("p", { className: "de-model-body", dir: "auto" }, sec.model),
+        sec.note ? h("p", { className: "de-model-note" }, sec.note) : null) : null
+    );
+  }
+  function ExamSection({ sec, si, examIndex, store, bump }) {
+    return h("section", { className: "de-exam-section" },
+      h("div", { className: "de-exam-head" }, h("h3", null, sec.title), h("span", { className: "de-marks" }, `${sec.marks} \u062f\u0631\u062c\u0629`)),
+      h("p", { className: "de-exam-instruction" }, sec.instruction),
+      sec.text ? h("div", { className: "de-text" },
+        sec.textLabel ? h("p", { className: "de-text-label" }, sec.textLabel) : null,
+        h("p", { className: "de-text-body", dir: "auto" }, sec.text)) : null,
+      sec.kind === "mcq" ? h("div", { className: "de-quiz-list" }, sec.items.map((item, ii) => {
+        const id = examIndex + ":" + si + ":" + ii;
+        return h(McqItem, { key: id, item: item, number: `${ii + 1}.`, id: id, store: store,
+          onChange: (choice) => { store[id] = choice; bump(); } });
+      })) : null,
+      sec.kind === "writing" ? h(WritingTask, { sec: sec, id: examIndex + ":" + si }) : null
+    );
+  }
+  function ExamPage({ page, pages, goTo }) {
+    const exam = window.germanBookExams[page.examIndex];
+    const [, setTick] = import_react.default.useState(0);
+    const bump = () => setTick((t) => t + 1);
+    const store = quizStore.examAnswers;
+    let got = 0;
+    let answered = 0;
+    let mcqMarks = 0;
+    let mcqCount = 0;
+    exam.sections.forEach((sec, si) => {
+      if (sec.kind !== "mcq") return;
+      const per = sec.marks / sec.items.length;
+      sec.items.forEach((item, ii) => {
+        mcqCount += 1;
+        mcqMarks += per;
+        const a = store[page.examIndex + ":" + si + ":" + ii];
+        if (a !== undefined) { answered += 1; if (a === item.c) got += per; }
+      });
+    });
+    return h("div", { className: "de-page-body de-exam-page" },
+      h("p", { className: "de-kicker" }, `\u0627\u0645\u062a\u062d\u0627\u0646 \u00B7 ${exam.time}`),
+      h("h2", { className: "de-page-title" }, exam.title),
+      h("p", { className: "de-page-hint" }, `${exam.scope} \u00B7 \u0663\u0660 \u062f\u0631\u062c\u0629: \u0642\u0631\u0627\u0621\u0629 \u0661\u0662 + \u0645\u0648\u0627\u0642\u0641 \u0665 + \u0642\u0648\u0627\u0639\u062f \u0666 + \u062a\u0639\u0628\u064a\u0631 \u0667`),
+      exam.note ? h("p", { className: "de-exam-note" }, exam.note) : null,
+      h("div", { className: "de-score" },
+        h("div", { className: "de-score-row" },
+          h("span", { className: "de-score-num", dir: "ltr" }, `${Math.round(got * 10) / 10} / ${Math.round(mcqMarks)}`),
+          h("span", { className: "de-score-label" }, `\u062f\u0631\u062c\u0627\u062a \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631\u0627\u062a \u00B7 \u062c\u0627\u0648\u0628\u062a ${answered} \u0645\u0646 ${mcqCount}`)),
+        h("div", { className: "de-progress" }, h("span", { style: { width: `${mcqCount ? Math.round((answered / mcqCount) * 100) : 0}%` } }))),
+      h("div", { className: "de-exam-sections" }, exam.sections.map((sec, si) =>
+        h(ExamSection, { key: sec.key, sec: sec, si: si, examIndex: page.examIndex, store: store, bump: bump }))),
+      h("div", { className: "de-quiz-nav" },
+        h("button", { type: "button", className: "de-btn de-reset", onClick: () => {
+          exam.sections.forEach((sec, si) => {
+            sec.items && sec.items.forEach((item, ii) => { delete store[page.examIndex + ":" + si + ":" + ii]; });
+            delete quizStore.examWrites[page.examIndex + ":" + si];
+            delete quizStore.examModel[page.examIndex + ":" + si];
+          });
+          bump();
+        } }, "\u0627\u0628\u062f\u0623 \u0627\u0644\u0646\u0645\u0648\u0630\u062c \u0645\u0646 \u0627\u0644\u0623\u0648\u0644")),
+      h("div", { className: "de-quiz-nav de-lesson-jump" },
+        h("span", { className: "de-quiz-count" }, "\u0646\u0645\u0627\u0630\u062c \u062a\u0627\u0646\u064a\u0629:"),
+        window.germanBookExams.map((ex, i) => h("button", { type: "button", key: ex.id, className: "de-btn", "aria-current": i === page.examIndex ? "page" : undefined,
+          onClick: () => goTo(pages.findIndex((entry) => entry.kind === "exammodel" && entry.examIndex === i)) }, arNums[i])))
+    );
   }
   function GrammarPage({ page, goTo, pages, speak, speaking }) {
     const card = page.lessonCard;
@@ -15036,7 +15198,11 @@ Error generating stack: ` + i.message + `
           ...chapters.map((chapter, i) => h("button", { type: "button", key: chapter,
             "aria-current": page.lessonIndex === i ? "location" : undefined, onClick: () => jumpLesson(i) }, chapter)),
           h("button", { type: "button", "aria-current": page.kind === "arabic" ? "page" : undefined,
-            onClick: () => goTo(pages.findIndex((entry) => entry.kind === "arabic")) }, "القسم العربي")
+            onClick: () => goTo(pages.findIndex((entry) => entry.kind === "arabic")) }, "القسم العربي"),
+          h("button", { type: "button", "aria-current": page.kind === "quiz" ? "page" : undefined,
+            onClick: () => goTo(pages.findIndex((entry) => entry.kind === "quiz")) }, "\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062f\u0631\u0648\u0633"),
+          h("button", { type: "button", "aria-current": page.kind === "exammodel" ? "page" : undefined,
+            onClick: () => goTo(pages.findIndex((entry) => entry.kind === "exammodel")) }, "\u0627\u0644\u0646\u0645\u0627\u0630\u062c")
         )
       ),
       note === "novoice" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-voice-note", children: "\u0645\u0648\u0628\u0627\u064A\u0644\u0643 \u0645\u0634 \u0644\u0627\u0642\u064A \u0635\u0648\u062A \u0623\u0644\u0645\u0627\u0646\u064A. \u0646\u0632\u0651\u0644\u0647 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644: \u0627\u0644\u0644\u063A\u0629 \u0648\u0627\u0644\u0625\u062F\u062E\u0627\u0644\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u062A\u062D\u0648\u064A\u0644 \u0627\u0644\u0646\u0635 \u0644\u0643\u0644\u0627\u0645\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u0646\u0632\u0651\u0644 \u0623\u0644\u0645\u0627\u0646\u064A\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0642\u0641\u0644 \u0627\u0644\u0635\u0641\u062D\u0629 \u0648\u0627\u0641\u062A\u062D\u0647\u0627 \u062A\u0627\u0646\u064A. \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u0627\u0646\u064A \u0634\u063A\u0627\u0644\u0629 \u0639\u0627\u062F\u064A \u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u062A." }) : null,
@@ -15047,11 +15213,12 @@ Error generating stack: ` + i.message + `
           className: "de-book",
           onTouchStart: (event) => {
             const point = event.touches[0];
-            touch.current = { x: point.clientX, y: point.clientY };
+            const field = event.target && event.target.closest ? event.target.closest("textarea, input, select") : null;
+            touch.current = { x: point.clientX, y: point.clientY, field: !!field };
           },
           onTouchEnd: (event) => {
             const start = touch.current;
-            if (!start) return;
+            if (!start || start.field) return;
             const point = event.changedTouches[0];
             const dx2 = point.clientX - start.x;
             const dy = point.clientY - start.y;
@@ -15064,6 +15231,10 @@ Error generating stack: ` + i.message + `
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-kicker", children: "\u0623\u0648\u0644\u0649 \u062B\u0627\u0646\u0648\u064A \xB7 \u0627\u0644\u062A\u0631\u0645 \u0627\u0644\u0623\u0648\u0644" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { className: "de-cover-title", children: "\u0623\u0644\u0645\u0627\u0646\u064A" }),
                 h("p", { className: "de-cover-sub" }, "الحروف والكلمات بالنطق، وقواعد الدروس الأربعة بالعربي والألماني جنب بعض."),
+                h("div", { className: "de-cover-stats" },
+                  h("span", null, "\u0664 \u062F\u0631\u0648\u0633"),
+                  h("span", null, "\u0662\u0664\u0660 \u0633\u0624\u0627\u0644 \u0627\u062E\u062A\u064A\u0627\u0631"),
+                  h("span", null, "\u0663 \u0646\u0645\u0627\u0630\u062C \u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A")),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-cover-hint", children: "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u062D\u0631\u0641 \u0623\u0648 \u0643\u0644\u0645\u0629 \u062A\u0633\u0645\u0639\u0647\u0627 \u0628\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064A\u060C \u0648\u0641\u064A \u0627\u0644\u062C\u0631\u0627\u0645\u0631 \u0648\u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0639\u0631\u0628\u064A \u0643\u0644 \u0645\u062B\u0627\u0644 \u062C\u0646\u0628\u0647 \u0632\u0631\u0627\u0631 \u0635\u0648\u062A. \u0627\u0633\u062D\u0628 \u0628\u0635\u0628\u0627\u0639\u0643 \u0623\u0648 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0633\u0647\u0645\u064A\u0646 \u062A\u0642\u0644\u0628 \u0627\u0644\u0635\u0641\u062D\u0629." }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "primary", onClick: () => go2(1), children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0643\u062A\u0627\u0628" })
               ] }) : null,
@@ -15087,6 +15258,8 @@ Error generating stack: ` + i.message + `
                 )) })
               ] }) : null,
               page.kind === "grammar" ? h(GrammarPage, { page, pages, goTo, speak, speaking }) : null,
+              page.kind === "quiz" ? h(QuizPage, { page, pages, goTo }) : null,
+              page.kind === "exammodel" ? h(ExamPage, { page, pages, goTo }) : null,
               page.kind === "arabic" ? h(ArabicPage, { jumpLesson, speak, speaking }) : null,
               page.kind === "words" && lektion ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "de-page-body", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "de-kicker", children: `Lektion ${lektion.num} \xB7 \u0643\u0644\u0645\u0627\u062A ${page.part + 1} \u0645\u0646 ${page.parts}` }),

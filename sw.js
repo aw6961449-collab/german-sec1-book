@@ -1,9 +1,14 @@
-const CACHE = 'de-book-v3-example-audio';
+const CACHE = 'de-book-v4-quiz';
 const ASSETS = [
     './',
     './index.html',
     './main.js',
     './grammar-ar-de.js',
+    './quiz-l1.js',
+    './quiz-l2.js',
+    './quiz-l3.js',
+    './quiz-l4.js',
+    './exams-data.js',
     './main.css',
     './manifest.webmanifest',
     './icon-192.png',
